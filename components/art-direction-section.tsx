@@ -13,14 +13,15 @@ export function ArtDirectionSection() {
   return (
     <SiteSection id="art-direction" tier="Fruit" title="Art Direction" intro="Hand-made anime, rendered in real time.">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-        <ol className="divide-y divide-line border-y border-line">
-          {artDirection.principles.map((principle, i) => (
-            <li key={principle} className="flex items-baseline gap-5 py-4">
-              <span className="font-mono text-xs text-gold">{String(i + 1).padStart(2, '0')}</span>
+        {/* The rules have no order, so they are marked with the vine's gold node rather than numbered. */}
+        <ul className="divide-y divide-line border-y border-line">
+          {artDirection.principles.map((principle) => (
+            <li key={principle} className="flex items-start gap-5 py-4">
+              <span aria-hidden="true" className="mt-[0.7rem] size-1.5 shrink-0 rotate-45 bg-gold" />
               <span className="text-lg text-bone">{principle}</span>
             </li>
           ))}
-        </ol>
+        </ul>
         <ul className="grid gap-4 self-start sm:grid-cols-3">
           {artDirection.effects.map((effect) => (
             <li key={effect.name} className="panel flex overflow-hidden sm:block">

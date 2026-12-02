@@ -532,7 +532,7 @@ export type LogTag = 'Combat' | 'Art' | 'Pipeline' | 'QA' | 'Web'
 export const devLog: { dateTime: string; label: string; tag: LogTag; text: string }[] = [
   { dateTime: '2026-09-17', label: 'Sep 17', tag: 'Pipeline', text: 'First commit.' },
   { dateTime: '2026-09-29', label: 'Sep 29', tag: 'QA', text: 'Standalone build QA and the automated player tour, which drives the real UI with a virtual pad.' },
-  { dateTime: '2026-10-01', label: 'Oct 1', tag: 'Combat', text: 'Combat V2 and release build 6.' },
+  { dateTime: '2026-10-01', label: 'Oct 1', tag: 'Combat', text: 'Combat v2 and release build 6.' },
   { dateTime: '2026-10-05', label: 'Oct 5', tag: 'Art', text: 'Ink flash effect in Unity.' },
   { dateTime: '2026-10-06', label: 'Oct 6', tag: 'Art', text: 'Koji rebuilt in Blender.' },
   { dateTime: '2026-10-14', label: 'Oct 14', tag: 'Combat', text: 'Combat v2.1: throws, guard counters, BRANCH / FRUIT skill tiers.' },
@@ -555,7 +555,7 @@ export const techStack: { group: string; items: { name: string; detail: string }
     group: 'Engine',
     items: [
       { name: 'Unity 6000.6', detail: 'Universal Render Pipeline 17.6, Forward+' },
-      { name: 'Direct3D 11', detail: 'MSAA 2x; DX12 measured at about 1.5x the GPU cost' },
+      { name: 'Direct3D 11', detail: 'MSAA 2×; DX12 measured at about 1.5× the GPU cost' },
       { name: 'Deterministic 60 Hz simulation', detail: '105–150 fps at 1080p' },
     ],
   },
