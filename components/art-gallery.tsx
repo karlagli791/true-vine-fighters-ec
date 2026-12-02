@@ -59,7 +59,11 @@ export function ArtGallery({ items, columns = 2 }: ArtGalleryProps) {
     <>
       <ul className={cn('grid grid-cols-1 gap-4 sm:grid-cols-2', columns === 3 && 'lg:grid-cols-3')}>
         {items.map((item, index) => (
-          <li key={item.src}>
+          <li
+            key={item.src}
+            // An odd count leaves a hole in two columns, so the first image takes the full row there.
+            className={cn(index === 0 && items.length % 2 === 1 && 'sm:col-span-2', index === 0 && columns === 3 && 'lg:col-span-1')}
+          >
             <button
               ref={(el) => {
                 triggerRefs.current[index] = el

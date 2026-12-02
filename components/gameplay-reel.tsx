@@ -11,13 +11,28 @@ import type { Clip } from '@/lib/site-content'
  * only when the reader has not asked for reduced motion, and only while the reel is on screen.
  */
 export function GameplayReel({ clips }: { clips: Clip[] }) {
-  const { index, tabProps } = useTabs(clips.length, 'horizontal')
+  const { index, setIndex, tabProps } = useTabs(clips.length, 'horizontal')
   const clip = clips[index]
   const videoRef = useRef<HTMLVideoElement>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
   const [playing, setPlaying] = useState(false)
   const [visible, setVisible] = useState(false)
   const [allowAuto, setAllowAuto] = useState(false)
+
+  // Links elsewhere on the page (a fighter's dossier) open a clip with #clip-<id>.
+  useEffect(() => {
+    function openFromHash() {
+      const match = window.location.hash.match(/^#clip-(.+)$/)
+      const next = match ? clips.findIndex((c) => c.id === match[1]) : -1
+      if (next < 0) return
+      setIndex(next)
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      wrapRef.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
+    }
+    openFromHash()
+    window.addEventListener('hashchange', openFromHash)
+    return () => window.removeEventListener('hashchange', openFromHash)
+  }, [clips, setIndex])
 
   useEffect(() => {
     setAllowAuto(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -81,7 +96,7 @@ export function GameplayReel({ clips }: { clips: Clip[] }) {
           </button>
         </div>
       </div>
-      <div role="tablist" aria-label="Gameplay clips" className="grid grid-cols-2 border-t border-line sm:grid-cols-4">
+      <div role="tablist" aria-label="Gameplay clips" className="grid grid-cols-2 gap-px border-t border-line bg-line sm:grid-cols-4">
         {clips.map((c, i) => (
           <button
             key={c.id}
@@ -90,8 +105,7 @@ export function GameplayReel({ clips }: { clips: Clip[] }) {
             aria-controls="clip-panel"
             className={cn(
               'relative px-4 py-4 text-left transition-colors duration-200',
-              i > 0 && 'border-l border-line',
-              i === index ? 'bg-ink-3 text-white' : 'text-mist hover:bg-ink-2 hover:text-white',
+              i === index ? 'bg-ink-3 text-white' : 'bg-ink text-mist hover:bg-ink-2 hover:text-white',
             )}
           >
             <span className="font-mono text-xs text-gold">{String(i + 1).padStart(2, '0')}</span>

@@ -16,7 +16,7 @@ export function StructuredData() {
     playMode: ['SinglePlayer', 'MultiPlayer'],
     numberOfPlayers: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 2 },
     image: `${siteUrl}/images/TS13_trio_title_key_art.jpg`,
-    screenshot: ['hud-warcamp', 'versus', 'hit-nine', 'temple-night'].map((name) => `${siteUrl}/gameplay/${name}.jpg`),
+    screenshot: ['hud-warcamp', 'versus', 'hit-nine', 'temple-night', 'cold-heart-ice', 'colosseum-juggle'].map((name) => `${siteUrl}/gameplay/${name}.jpg`),
     gameEngine: 'Unity',
     character: ['Kaze Guren', 'Tachi', 'Tatsuya', 'Koji', 'Shinji', 'Shimatsu'].map((name) => ({ '@type': 'Person', name })),
   }

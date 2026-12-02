@@ -135,6 +135,8 @@ export type Character = {
   /** The title and style tags printed on the fighter's select card in the build. */
   epithet?: string
   tags?: string[]
+  /** Id of a clip in gameplayClips that shows this fighter. */
+  clip?: string
 }
 
 export const characters: Character[] = [
@@ -174,6 +176,7 @@ export const characters: Character[] = [
     elementKey: 'wind-fire',
     inBuild: true,
     portrait: '/characters/guren.jpg',
+    clip: 'guren-super',
     epithet: 'The Still Flame',
     tags: ['Fire kenjutsu', 'Iaijutsu', 'Counter'],
     swatches: [
@@ -190,6 +193,7 @@ export const characters: Character[] = [
     elementKey: 'storm',
     inBuild: true,
     portrait: '/characters/tachi.jpg',
+    clip: 'sakura-storm',
     epithet: 'The Storm’s Composure',
     tags: ['Storm zoner', 'Wind', 'Lightning'],
     tint: '#4b2f8f',
@@ -202,6 +206,7 @@ export const characters: Character[] = [
     elementKey: 'fire',
     inBuild: true,
     portrait: '/characters/shinji.jpg',
+    clip: 'wind-and-fire',
     epithet: 'The Hothead',
     tags: ['Grudge rushdown', 'Grudge', 'Redirect'],
     tint: '#8a2f1c',
@@ -221,6 +226,7 @@ export const characters: Character[] = [
     elementKey: 'ice',
     inBuild: true,
     portrait: '/characters/tatsuya.jpg',
+    clip: 'cold-heart',
     epithet: 'The Last Wall',
     tags: ['Ice bulwark', 'Defense', 'Zoning'],
     tint: '#3d6fa8',
@@ -438,6 +444,21 @@ export const gameplay = {
     { src: '/gameplay/casino.jpg', alt: 'The Gilded Wheel, a casino arena with a giant roulette wheel and a crowd, Kaze Guren facing Tachi.', caption: 'The Gilded Wheel' },
     { src: '/gameplay/temple-night.jpg', alt: 'The Temple Garden at night with glowing blossoms, Kaze Guren facing Tachi.', caption: 'Temple Garden, night' },
     { src: '/gameplay/hit-nine.jpg', alt: 'Kaze Guren strikes Shimatsu for a nine-hit combo in the Temple Garden.', caption: 'Nine-hit combo' },
+    {
+      src: '/gameplay/cold-heart-ice.jpg',
+      alt: 'Tatsuya’s Cold Heart: the arena floor frozen into ice plates as an ice blade comes down for a third hit.',
+      caption: 'Cold Heart',
+    },
+    {
+      src: '/gameplay/colosseum-juggle.jpg',
+      alt: 'Shinji juggles Tatsuya in the air at The Sun Colosseum, a sand arena ringed by stone arches.',
+      caption: 'The Sun Colosseum',
+    },
+    {
+      src: '/gameplay/colosseum-assist.jpg',
+      alt: 'Shimatsu steps in as Shinji’s assist at The Sun Colosseum, with a green slash in flight.',
+      caption: 'Assist call',
+    },
   ],
   roadmap: [
     'Story Mode open world',

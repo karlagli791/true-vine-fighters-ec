@@ -8,12 +8,12 @@ export function ThemesSection() {
       <ul className="border-t border-line">
         {themes.map((theme) => (
           <li key={theme.first} className="border-b border-line">
-            <Reveal className="group grid items-baseline gap-2 py-10 sm:grid-cols-[1fr_auto_1fr] sm:gap-8 sm:py-14">
-              <span className="font-display text-4xl text-mist/60 transition-colors duration-500 sm:text-right sm:text-6xl lg:text-7xl">
+            <Reveal className="group grid items-baseline gap-2 py-10 sm:py-14 lg:grid-cols-[1fr_auto_1fr] lg:gap-8">
+              <span className="font-display text-4xl text-mist/60 transition-colors duration-500 sm:text-6xl lg:text-right lg:text-[clamp(3rem,5.2vw,4.5rem)]">
                 {theme.first}
               </span>
               <span className="type-label text-gold">versus</span>
-              <span className="relative w-fit font-display text-4xl text-white sm:text-6xl lg:text-7xl">
+              <span className="relative w-fit font-display text-4xl text-white sm:text-6xl lg:text-[clamp(3rem,5.2vw,4.5rem)]">
                 {theme.second}
                 <span
                   aria-hidden="true"

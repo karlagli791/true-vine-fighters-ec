@@ -1,8 +1,9 @@
 'use client'
 
 import Image from 'next/image'
+import { Play } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { characters, type Character } from '@/lib/site-content'
+import { characters, gameplayClips, type Character } from '@/lib/site-content'
 import { ElementIcon } from '@/components/element-icon'
 import { useTabs } from '@/components/use-tabs'
 
@@ -60,6 +61,7 @@ function CharacterArt({ character, size }: { character: Character; size: 'sm' | 
 export function CharacterRoster() {
   const { index, tabProps } = useTabs(characters.length, 'both')
   const character = characters[index]
+  const clip = character.clip ? gameplayClips.find((c) => c.id === character.clip) : undefined
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-12">
@@ -92,6 +94,21 @@ export function CharacterRoster() {
               </p>
             )}
             <p className="mt-6 text-lg leading-relaxed text-bone text-pretty">{character.description}</p>
+            {clip && (
+              <a
+                href={`#clip-${clip.id}`}
+                onClick={() => {
+                  // Same hash twice fires no hashchange, so nudge the reel ourselves.
+                  if (window.location.hash === `#clip-${clip.id}`) window.dispatchEvent(new HashChangeEvent('hashchange'))
+                }}
+                className="group mt-5 inline-flex items-center gap-2.5 self-start rounded-full text-sm font-medium text-sap hover:text-white"
+              >
+                <span className="flex size-8 items-center justify-center rounded-full bg-sap/15 ring-1 ring-sap/40 transition-colors group-hover:bg-sap group-hover:text-ink">
+                  <Play className="size-3.5 translate-x-px" aria-hidden="true" />
+                </span>
+                Watch {clip.label}
+              </a>
+            )}
             {character.tags && (
               <div className="mt-6">
                 <p className="type-label text-mist">Fighting style</p>
