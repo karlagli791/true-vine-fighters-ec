@@ -44,51 +44,89 @@ export const worldContent = {
     label: 'The False Vine',
     roots: ['Fear', 'Pride', 'Greed', 'Wrath', 'Dead religion'],
   },
+  nationsNote: 'Five of the seven covenant trees',
   nations: [
     {
+      id: 'raikoku',
       name: 'The Raikoku nation',
       subtitle: 'Wrath / Power',
-      description:
-        'Called to righteous power and to protect the weak, now ruled by fear and brutality.',
+      calling: 'Righteous power, and to protect the weak.',
+      now: 'Ruled by fear and brutality.',
+      palette: 'War and military: orange and black with red slashes',
+      colors: ['#f0791f', '#120808', '#c4161c'],
       accent: 'linear-gradient(135deg, #f0791f 0%, #120808 55%, #c4161c 100%)',
       image: '/images/R1_raikoku_arena_aerial.jpg',
+      imageAlt: 'Aerial view of the Raikoku arena under red-orange skies, crowds in tiered stands around a sand ring',
     },
     {
+      id: 'banky',
       name: 'Banky’s nation',
       subtitle: 'Greed / Prosperity',
-      description:
-        'Called to steward abundance, trade and creativity, now driven by greed and extraction.',
+      calling: 'To steward abundance, trade and creativity.',
+      now: 'Driven by greed and extraction.',
+      palette: 'Dark and gritty: purple to black-green',
+      colors: ['#6b2fa6', '#2a1840', '#0d1f17'],
       accent: 'linear-gradient(135deg, #6b2fa6 0%, #0d1f17 100%)',
     },
     {
+      id: 'faith',
       name: 'The Faith nation',
       subtitle: 'Tree of Faith',
-      description:
-        'Keepers of doctrine, home of the Faith crest, the Royal Guard and the Eternity Gate. White stone built around living trees.',
+      calling: 'Keepers of doctrine.',
+      now: 'Home of the Faith crest, the Royal Guard and the Eternity Gate. White stone built around living trees.',
+      palette: 'Pale and dry',
+      colors: ['#f3eee2', '#d8cfb8', '#a89f88'],
       accent: 'linear-gradient(135deg, #f3eee2 0%, #a89f88 100%)',
       image: '/images/F1_faith_imperial_avenue_day.jpg',
+      imageAlt: 'Grand white stone avenue of the Faith nation under a blue sky, with a tall arch and blue banners',
     },
     {
+      id: 'leao',
       name: 'Leao’s Unity nation',
-      subtitle: '',
-      description: 'Communal strength, joy and the gathering of nations.',
+      subtitle: 'Unity',
+      calling: 'Communal strength, joy and the gathering of nations.',
+      palette: 'Courage and unity: gold and green',
+      colors: ['#c9a227', '#7a9a3a', '#2e7d4f'],
       accent: 'linear-gradient(135deg, #c9a227 0%, #2e7d4f 100%)',
     },
     {
+      id: 'reigal',
       name: 'Reigal’s nation',
       subtitle: 'Pride / Fear',
-      description: 'Called to a holy fear that keeps rulers humble.',
+      calling: 'A holy fear that keeps rulers humble.',
+      palette: 'Vibrant and hot: yellow to rust',
+      colors: ['#e6bf2c', '#c27a22', '#8a3b16'],
       accent: 'linear-gradient(135deg, #e6bf2c 0%, #8a3b16 100%)',
     },
-  ],
+  ] as Nation[],
 }
+
+export type Nation = {
+  id: string
+  name: string
+  subtitle: string
+  calling: string
+  now?: string
+  palette: string
+  colors: string[]
+  accent: string
+  image?: string
+  imageAlt?: string
+}
+
+export type ElementKey = 'unity' | 'fire' | 'wind-fire' | 'storm' | 'ice' | 'blade'
 
 export type Character = {
   name: string
   role: string
   description: string
   element?: string
+  elementKey?: ElementKey
+  /** In the current game build, per the project docs (Oct 2026). */
+  inBuild?: boolean
   swatches?: { name: string; hex: string }[]
+  /** Fallback tint for characters without a canon palette. */
+  tint?: string
 }
 
 export const characters: Character[] = [
@@ -98,6 +136,7 @@ export const characters: Character[] = [
     description:
       'The last active True Vine head. His power is unity and sacrificial love, drawing out the gifts of others.',
     element: 'Unity',
+    elementKey: 'unity',
     swatches: [
       { name: 'White', hex: '#f4f4ef' },
       { name: 'Navy', hex: '#1d2b4f' },
@@ -106,9 +145,9 @@ export const characters: Character[] = [
   {
     name: 'Koji',
     role: 'Younger brother',
-    description:
-      'A gifted fighter of the fire / wrath branch who believes strength equals worth.',
+    description: 'A gifted fighter of the fire / wrath branch who believes strength equals worth.',
     element: 'Fire',
+    elementKey: 'fire',
     swatches: [
       { name: 'Black', hex: '#0c0c0c' },
       { name: 'Wine red', hex: '#6b1a2a' },
@@ -120,6 +159,8 @@ export const characters: Character[] = [
     role: 'Master of wind and fire',
     description: 'Takes Kintaro in and trains him.',
     element: 'Wind and fire',
+    elementKey: 'wind-fire',
+    inBuild: true,
     swatches: [
       { name: 'White', hex: '#f4f4ef' },
       { name: 'Baby green', hex: '#a7e3b5' },
@@ -131,18 +172,23 @@ export const characters: Character[] = [
     description:
       'An older-sister figure in Kaze Guren’s mountain community and a storm / weather fighter.',
     element: 'Storm / weather',
+    elementKey: 'storm',
+    inBuild: true,
+    tint: '#4b2f8f',
   },
   {
     name: 'Shinji',
     role: 'Young disciple',
-    description:
-      'Hot-headed, at Kaze Guren’s mountain. His fire is strong but uncontrolled.',
+    description: 'Hot-headed, at Kaze Guren’s mountain. His fire is strong but uncontrolled.',
     element: 'Fire',
+    elementKey: 'fire',
+    tint: '#8a2f1c',
   },
   {
     name: 'Leao',
     role: 'Chief',
     description: 'Towering chief of the Unity nation.',
+    tint: '#7a6a1f',
   },
   {
     name: 'Tatsuya',
@@ -150,11 +196,17 @@ export const characters: Character[] = [
     description:
       'Admiral of the Faith forces in an earlier war, an ice wielder known by his frozen cape.',
     element: 'Ice',
+    elementKey: 'ice',
+    inBuild: true,
+    tint: '#3d6fa8',
   },
   {
     name: 'Shimatsu',
     role: 'Veteran',
     description: 'A composed veteran blade fighter from that earlier war.',
+    element: 'Blade',
+    elementKey: 'blade',
+    tint: '#3a4148',
   },
 ]
 

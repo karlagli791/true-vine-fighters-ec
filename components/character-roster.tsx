@@ -1,0 +1,127 @@
+'use client'
+
+import { cn } from '@/lib/utils'
+import { characters, type Character } from '@/lib/site-content'
+import { ElementIcon } from '@/components/element-icon'
+import { useTabs } from '@/components/use-tabs'
+
+function baseColor(character: Character) {
+  return character.swatches?.[1]?.hex ?? character.swatches?.[0]?.hex ?? character.tint ?? '#2e7d4f'
+}
+
+function isLight(hex: string) {
+  const value = parseInt(hex.slice(1), 16)
+  return 0.299 * ((value >> 16) & 255) + 0.587 * ((value >> 8) & 255) + 0.114 * (value & 255) > 160
+}
+
+function Monogram({ character, size }: { character: Character; size: 'sm' | 'lg' }) {
+  const color = baseColor(character)
+  return (
+    <span
+      aria-hidden="true"
+      className="relative flex size-full items-center justify-center overflow-hidden"
+      style={{ background: `radial-gradient(circle at 50% 35%, ${color}, #0a0d0b 125%)` }}
+    >
+      <span
+        className={cn(
+          'font-display leading-none',
+          isLight(color) ? 'text-ink' : 'text-white',
+          size === 'lg' ? 'text-[10rem] sm:text-[13rem]' : 'text-3xl',
+        )}
+      >
+        {character.name.charAt(0)}
+      </span>
+      {size === 'lg' && (
+        <svg viewBox="0 0 100 100" className="absolute inset-0 size-full text-white/10" preserveAspectRatio="none">
+          <path d="M0 100 C 30 70, 20 40, 50 30 S 80 0, 100 10" fill="none" stroke="currentColor" strokeWidth="0.4" />
+        </svg>
+      )}
+    </span>
+  )
+}
+
+export function CharacterRoster() {
+  const { index, tabProps } = useTabs(characters.length, 'both')
+  const character = characters[index]
+
+  return (
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-12">
+      {/* Dossier */}
+      <div
+        id="character-panel"
+        role="tabpanel"
+        aria-labelledby={`character-tab-${index}`}
+        className="panel overflow-hidden lg:order-2"
+      >
+        <div key={character.name} className="grid animate-in fade-in duration-500 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+          <div className="aspect-[4/5] sm:aspect-auto sm:min-h-[26rem]">
+            <Monogram character={character} size="lg" />
+          </div>
+          <div className="flex flex-col p-6 sm:p-8">
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="type-label text-gold">{character.role}</p>
+              {character.inBuild && (
+                <p className="type-label rounded-full border border-sap/40 px-2.5 py-1 text-sap">In the current build</p>
+              )}
+            </div>
+            <h3 className="mt-4 font-display text-[clamp(2rem,3.4vw,3rem)] leading-none text-white text-balance">
+              {character.name}
+            </h3>
+            {character.element && character.elementKey && (
+              <p className="mt-5 flex items-center gap-3 text-sap">
+                <ElementIcon element={character.elementKey} className="size-5" />
+                <span className="type-label">{character.element}</span>
+              </p>
+            )}
+            <p className="mt-6 text-lg leading-relaxed text-bone text-pretty">{character.description}</p>
+            {character.swatches && (
+              <div className="mt-auto pt-8">
+                <p className="type-label text-mist">Palette</p>
+                <ul aria-label={`${character.name} palette`} className="mt-3 flex flex-wrap gap-3">
+                  {character.swatches.map((swatch) => (
+                    <li key={swatch.name} className="flex items-center gap-2 text-sm text-mist">
+                      <span className="size-5 rounded-full ring-1 ring-line-strong" style={{ background: swatch.hex }} />
+                      {swatch.name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Select grid */}
+      <div className="lg:order-1">
+        <div role="tablist" aria-label="Characters" className="grid grid-cols-4 gap-2 sm:gap-3">
+          {characters.map((item, i) => (
+            <button
+              key={item.name}
+              id={`character-tab-${i}`}
+              aria-controls="character-panel"
+              {...tabProps(i)}
+              className={cn(
+                'group relative aspect-[3/4] overflow-hidden rounded-xl ring-1 transition-all duration-300 ease-grow',
+                i === index ? 'ring-2 ring-gold' : 'ring-line hover:ring-line-strong',
+              )}
+            >
+              <span className={cn('absolute inset-0 transition-[filter] duration-300', i === index ? '' : 'grayscale-[0.6] group-hover:grayscale-0')}>
+                <Monogram character={item} size="sm" />
+              </span>
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/95 to-transparent px-2 pt-6 pb-2 text-left">
+                <span className="block truncate text-xs font-medium text-white sm:text-sm">{item.name}</span>
+              </span>
+              {item.inBuild && (
+                <span aria-hidden="true" className="absolute top-2 right-2 size-2 rounded-full bg-sap shadow-[0_0_8px] shadow-sap" />
+              )}
+            </button>
+          ))}
+        </div>
+        <p className="mt-5 flex items-center gap-2 text-sm text-mist">
+          <span aria-hidden="true" className="size-2 rounded-full bg-sap" />
+          In the current game build. Use the arrow keys to move through the roster.
+        </p>
+      </div>
+    </div>
+  )
+}

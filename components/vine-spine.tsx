@@ -98,7 +98,7 @@ export function VineSpine() {
     <div
       ref={rootRef}
       aria-hidden="true"
-      className="pointer-events-none absolute top-0 left-[max(0px,calc(50%-36rem-1.5rem))] hidden w-[88px] lg:block"
+      className="pointer-events-none absolute top-0 left-[max(0px,calc(50%-36rem-4rem))] hidden w-[88px] lg:block"
       style={{ height }}
     >
       {height > 0 && (
