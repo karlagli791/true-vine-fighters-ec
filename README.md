@@ -28,6 +28,8 @@ The public site for **True Vine Fighters**, a 3D anime arena fighter in developm
 | How It's Built | The engine, shaders, pipeline and audio tools |
 | Press Kit | A fact sheet and downloads: key art, brand mark, fighter portraits and ten full-size screenshots in one zip |
 
+Each clip has its own link: `/#clip-cold-heart`, for example, opens the reel on Cold Heart, and the link button beside a clip copies its address.
+
 Every gameplay image, clip and fighter portrait was captured from the October 2026 build. The clips come from the game's own scripted player tour, which drives the real menus and matches with a virtual gamepad. Kintaro isn't in the build yet, so his portrait is labelled concept art from the project vault.
 
 ## Stack
