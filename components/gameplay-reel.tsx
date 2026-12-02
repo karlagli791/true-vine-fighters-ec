@@ -49,15 +49,20 @@ export function GameplayReel({ clips }: { clips: Clip[] }) {
     return () => observer.disconnect()
   }, [])
 
+  // A Pause from the reader holds until they press Play or pick a clip; scrolling away and back
+  // doesn't override it.
+  const userPaused = useRef(false)
+  useEffect(() => {
+    userPaused.current = false
+  }, [clip.id])
+
+  // `playing` follows the video's own play and pause events (see the <video> below), so it stays
+  // right when the browser, a media key or picture-in-picture pauses it.
   useEffect(() => {
     const video = videoRef.current
     if (!video) return
-    if (visible && allowAuto) {
-      video.play().then(() => setPlaying(true)).catch(() => setPlaying(false))
-    } else {
-      video.pause()
-      setPlaying(false)
-    }
+    if (!visible) video.pause()
+    else if (allowAuto && !userPaused.current) video.play().catch(() => {})
   }, [visible, allowAuto, clip.id])
 
   // The active tab's bar tracks playback. Written straight to the DOM each frame, not through state.
@@ -85,7 +90,7 @@ export function GameplayReel({ clips }: { clips: Clip[] }) {
     if (!allowAuto || wrapRef.current?.contains(document.activeElement)) {
       if (video) {
         video.currentTime = 0
-        video.play().catch(() => setPlaying(false))
+        video.play().catch(() => {})
       }
       return
     }
@@ -95,12 +100,9 @@ export function GameplayReel({ clips }: { clips: Clip[] }) {
   function toggle() {
     const video = videoRef.current
     if (!video) return
-    if (video.paused) {
-      video.play().then(() => setPlaying(true)).catch(() => {})
-    } else {
-      video.pause()
-      setPlaying(false)
-    }
+    userPaused.current = !video.paused
+    if (video.paused) video.play().catch(() => {})
+    else video.pause()
   }
 
   return (
@@ -128,6 +130,8 @@ export function GameplayReel({ clips }: { clips: Clip[] }) {
             muted
             playsInline
             preload="none"
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
             onEnded={onEnded}
             aria-label={`${clip.label}: ${clip.detail}`}
             className="relative size-full object-cover"

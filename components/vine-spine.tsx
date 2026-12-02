@@ -72,11 +72,14 @@ export function VineSpine() {
         tier: section.dataset.vineNode ?? '',
         title: section.querySelector('h2')?.textContent ?? '',
       }))
+      // offsetHeight, not scrollHeight: the vine sits inside <main>, and scrollHeight would count
+      // the vine itself, so the page could grow but never shrink back (a shorter tab panel, say).
+      const mainHeight = main.offsetHeight
       layout.current = {
-        height: main.scrollHeight,
+        height: mainHeight,
         marks: [...measured.map((n) => n.y), ...measured.map((_, i) => leafY(measured, i))].sort((a, b) => a - b),
       }
-      setHeight(main.scrollHeight)
+      setHeight(mainHeight)
       setNodes(measured)
       schedule()
     }

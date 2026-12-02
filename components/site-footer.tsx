@@ -17,7 +17,7 @@ export function SiteFooter() {
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end">
           <div>
             <p className="type-label text-gold">{heroContent.tagline}</p>
-            <p className="type-h2 mt-5 text-white text-balance">{footerContent.status}</p>
+            <p className="type-h2 mt-5 text-white text-balance max-[359px]:text-[2.125rem]">{footerContent.status}</p>
           </div>
           <a
             href={footerContent.githubHref}

@@ -51,6 +51,17 @@ export function SiteNav() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // The menu is for narrow screens. If the window widens past xl while it is open (a tablet
+  // rotated to landscape), CSS hides it but a modal dialog would keep the page inert; close it.
+  useEffect(() => {
+    const wide = window.matchMedia('(min-width: 80rem)')
+    const closeIfWide = () => {
+      if (wide.matches) menuRef.current?.close()
+    }
+    wide.addEventListener('change', closeIfWide)
+    return () => wide.removeEventListener('change', closeIfWide)
+  }, [])
+
   return (
     <header
       className={cn(
