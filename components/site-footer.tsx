@@ -15,9 +15,10 @@ export function SiteFooter() {
     <footer className="relative isolate overflow-hidden border-t border-line px-5 pt-24 pb-12 sm:px-8 lg:pl-24">
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end">
-          <div>
+          <div className="min-w-0">
             <p className="type-label text-gold">{heroContent.tagline}</p>
-            <p className="type-h2 mt-5 text-white text-balance max-[359px]:text-[2.125rem]">{footerContent.status}</p>
+            {/* break-words only matters when a reader's own text spacing makes a word wider than the column. */}
+            <p className="type-h2 mt-5 break-words text-white text-balance max-[359px]:text-[2.125rem]">{footerContent.status}</p>
           </div>
           <a
             href={footerContent.githubHref}
