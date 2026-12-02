@@ -81,7 +81,7 @@ export function GameplayReel({ clips }: { clips: Clip[] }) {
           </button>
         </div>
       </div>
-      <div role="tablist" aria-label="Gameplay clips" className="grid grid-cols-2 border-t border-line sm:grid-cols-3 lg:grid-cols-6">
+      <div role="tablist" aria-label="Gameplay clips" className="grid grid-cols-2 border-t border-line sm:grid-cols-4">
         {clips.map((c, i) => (
           <button
             key={c.id}

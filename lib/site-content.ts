@@ -9,6 +9,7 @@ export const navItems: NavItem[] = [
   { label: 'Art', href: '#art-direction', tier: 'Fruit' },
   { label: 'Dev Log', href: '#dev-log', tier: 'Fruit' },
   { label: 'Tech', href: '#how-its-built', tier: 'Fruit' },
+  { label: 'Press', href: '#press', tier: 'Fruit' },
 ]
 
 export const heroContent = {
@@ -67,6 +68,8 @@ export const worldContent = {
       palette: 'Dark and gritty: purple, gold, black and dark green',
       colors: ['#6b2fa6', '#c9a227', '#2a1840', '#0d1f17'],
       accent: 'linear-gradient(135deg, #6b2fa6 0%, #0d1f17 100%)',
+      image: '/gameplay/casino.jpg',
+      imageAlt: 'The Gilded Wheel, a casino arena in Banky’s nation, captured from the build: a giant roulette wheel under city lights.',
     },
     {
       id: 'faith',
@@ -127,6 +130,11 @@ export type Character = {
   swatches?: { name: string; hex: string }[]
   /** Fallback tint for characters without a canon palette. */
   tint?: string
+  /** Select-screen art, cropped from the October 2026 build. */
+  portrait?: string
+  /** The title and style tags printed on the fighter's select card in the build. */
+  epithet?: string
+  tags?: string[]
 }
 
 export const characters: Character[] = [
@@ -148,6 +156,10 @@ export const characters: Character[] = [
     description: 'A gifted fighter of the fire / wrath branch who believes strength equals worth.',
     element: 'Fire',
     elementKey: 'fire',
+    inBuild: true,
+    portrait: '/characters/koji.jpg',
+    epithet: 'The Crimson Fang',
+    tags: ['Wrath brawler', 'Decay', 'Pressure'],
     swatches: [
       { name: 'Black', hex: '#0c0c0c' },
       { name: 'Wine red', hex: '#6b1a2a' },
@@ -161,6 +173,9 @@ export const characters: Character[] = [
     element: 'Wind and fire',
     elementKey: 'wind-fire',
     inBuild: true,
+    portrait: '/characters/guren.jpg',
+    epithet: 'The Still Flame',
+    tags: ['Fire kenjutsu', 'Iaijutsu', 'Counter'],
     swatches: [
       { name: 'White', hex: '#f4f4ef' },
       { name: 'Baby green', hex: '#a7e3b5' },
@@ -174,6 +189,9 @@ export const characters: Character[] = [
     element: 'Storm / weather',
     elementKey: 'storm',
     inBuild: true,
+    portrait: '/characters/tachi.jpg',
+    epithet: 'The Storm’s Composure',
+    tags: ['Storm zoner', 'Wind', 'Lightning'],
     tint: '#4b2f8f',
   },
   {
@@ -182,6 +200,10 @@ export const characters: Character[] = [
     description: 'Hot-headed, at Kaze Guren’s mountain. His fire is strong but uncontrolled.',
     element: 'Fire',
     elementKey: 'fire',
+    inBuild: true,
+    portrait: '/characters/shinji.jpg',
+    epithet: 'The Hothead',
+    tags: ['Grudge rushdown', 'Grudge', 'Redirect'],
     tint: '#8a2f1c',
   },
   {
@@ -198,6 +220,9 @@ export const characters: Character[] = [
     element: 'Ice',
     elementKey: 'ice',
     inBuild: true,
+    portrait: '/characters/tatsuya.jpg',
+    epithet: 'The Last Wall',
+    tags: ['Ice bulwark', 'Defense', 'Zoning'],
     tint: '#3d6fa8',
   },
   {
@@ -206,6 +231,10 @@ export const characters: Character[] = [
     description: 'A composed veteran blade fighter from that earlier war.',
     element: 'Blade',
     elementKey: 'blade',
+    inBuild: true,
+    portrait: '/characters/shimatsu.jpg',
+    epithet: 'The Quiet Blade',
+    tags: ['Sacrifice', 'Mark', 'Assassin swordsman'],
     tint: '#3a4148',
   },
 ]
@@ -306,6 +335,20 @@ export const gameplayClips: Clip[] = [
     src: '/gameplay/clips/sakura-storm.mp4',
     poster: '/gameplay/clips/sakura-storm.jpg',
   },
+  {
+    id: 'cold-heart',
+    label: 'Cold Heart',
+    detail: 'Tatsuya’s Cold Heart: the cinematic, then the arena floor freezes into an ice field under his strikes.',
+    src: '/gameplay/clips/cold-heart.mp4',
+    poster: '/gameplay/clips/cold-heart.jpg',
+  },
+  {
+    id: 'wind-and-fire',
+    label: 'Wind and Fire',
+    detail: 'Shinji’s awakening at The Sun Colosseum: the title card, the cinematic, then a juggle combo.',
+    src: '/gameplay/clips/wind-and-fire.mp4',
+    poster: '/gameplay/clips/wind-and-fire.jpg',
+  },
 ]
 
 export type HudSpot ={ id: string; x: number; y: number; label: string; detail: string }
@@ -392,7 +435,7 @@ export const gameplay = {
     { src: '/gameplay/title.jpg', alt: 'Title screen: Kaze Guren sits beneath a vast cherry tree.', caption: 'Title screen' },
     { src: '/gameplay/select.jpg', alt: 'Character select screen with the roster portraits.', caption: 'Character select' },
     { src: '/gameplay/versus.jpg', alt: 'Versus loading screen, Kaze Guren against Shimatsu.', caption: 'Versus screen' },
-    { src: '/gameplay/casino.jpg', alt: 'The Casino arena with a giant roulette wheel and a crowd, Kaze Guren facing Tachi.', caption: 'Casino arena' },
+    { src: '/gameplay/casino.jpg', alt: 'The Gilded Wheel, a casino arena with a giant roulette wheel and a crowd, Kaze Guren facing Tachi.', caption: 'The Gilded Wheel' },
     { src: '/gameplay/temple-night.jpg', alt: 'The Temple Garden at night with glowing blossoms, Kaze Guren facing Tachi.', caption: 'Temple Garden, night' },
     { src: '/gameplay/hit-nine.jpg', alt: 'Kaze Guren strikes Shimatsu for a nine-hit combo in the Temple Garden.', caption: 'Nine-hit combo' },
   ],
@@ -512,4 +555,29 @@ export const footerContent = {
   githubLabel: 'View the code on GitHub',
   githubHref: 'https://github.com/karlagli791/true-vine-fighters-ec',
   builtWith: 'Site built with Next.js, Tailwind CSS and v0. Hosted on Vercel.',
+}
+
+export const pressKit = {
+  intro: 'Facts, art and screenshots for anyone writing about the game.',
+  facts: [
+    { term: 'Genre', detail: '3D anime arena fighter' },
+    { term: 'Status', detail: 'In development, playable build from October 2026' },
+    { term: 'Platform', detail: 'Windows PC (development build)' },
+    { term: 'Engine', detail: 'Unity 6, Universal Render Pipeline' },
+    { term: 'Players', detail: 'One player against the CPU, or two players on one PC with two gamepads' },
+    { term: 'Modes', detail: 'Story, Versus, Training' },
+    { term: 'Teams', detail: 'One main fighter plus two assists' },
+    { term: 'Stages', detail: 'Temple Garden (day, dusk and night), War Camp, The Gilded Wheel, The Sun Colosseum' },
+  ],
+  downloads: [
+    {
+      label: 'Press kit',
+      detail: 'Key art, brand mark, six fighter portraits, ten 1920 × 1080 screenshots and a fact sheet',
+      href: '/press/true-vine-fighters-press-kit.zip',
+      meta: 'ZIP · 5.8 MB',
+    },
+    { label: 'Key art', detail: 'Tachi, Kaze Guren and Tatsuya', href: '/images/TS13_trio_title_key_art.jpg', meta: 'JPG · 1400 × 781' },
+    { label: 'Brand mark', detail: 'The tree-and-vine emblem', href: '/images/B11_brand_mark_tree_vine.jpg', meta: 'JPG · 1400 × 1400' },
+  ],
+  note: 'All screenshots and clips are captured from the October 2026 build.',
 }

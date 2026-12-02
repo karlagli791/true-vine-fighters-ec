@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { cn } from '@/lib/utils'
 import { characters, type Character } from '@/lib/site-content'
 import { ElementIcon } from '@/components/element-icon'
@@ -40,6 +41,22 @@ function Monogram({ character, size }: { character: Character; size: 'sm' | 'lg'
   )
 }
 
+/** The fighter's select-screen art from the build, or a monogram for those not yet in it. */
+function CharacterArt({ character, size }: { character: Character; size: 'sm' | 'lg' }) {
+  if (!character.portrait) return <Monogram character={character} size={size} />
+  return (
+    <span className="relative block size-full overflow-hidden bg-ink-3">
+      <Image
+        src={character.portrait}
+        alt={size === 'lg' ? `${character.name} on the select screen in the current build.` : ''}
+        fill
+        sizes={size === 'lg' ? '(min-width: 1024px) 22vw, (min-width: 640px) 42vw, 100vw' : '(min-width: 1024px) 10vw, 25vw'}
+        className={cn('object-cover', size === 'lg' ? 'object-[50%_15%]' : 'object-[50%_20%]')}
+      />
+    </span>
+  )
+}
+
 export function CharacterRoster() {
   const { index, tabProps } = useTabs(characters.length, 'both')
   const character = characters[index]
@@ -51,11 +68,11 @@ export function CharacterRoster() {
         id="character-panel"
         role="tabpanel"
         aria-labelledby={`character-tab-${index}`}
-        className="panel overflow-hidden lg:order-2"
+        className="panel order-2 overflow-hidden"
       >
         <div key={character.name} className="grid animate-in fade-in duration-500 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
           <div className="aspect-[4/5] sm:aspect-auto sm:min-h-[26rem]">
-            <Monogram character={character} size="lg" />
+            <CharacterArt character={character} size="lg" />
           </div>
           <div className="flex flex-col p-6 sm:p-8">
             <div className="flex flex-wrap items-center gap-2">
@@ -67,6 +84,7 @@ export function CharacterRoster() {
             <h3 className="mt-4 font-display text-[clamp(2rem,3.4vw,3rem)] leading-none text-white text-balance">
               {character.name}
             </h3>
+            {character.epithet && <p className="mt-3 font-display text-lg text-bone/80">{character.epithet}</p>}
             {character.element && character.elementKey && (
               <p className="mt-5 flex items-center gap-3 text-sap">
                 <ElementIcon element={character.elementKey} className="size-5" />
@@ -74,6 +92,18 @@ export function CharacterRoster() {
               </p>
             )}
             <p className="mt-6 text-lg leading-relaxed text-bone text-pretty">{character.description}</p>
+            {character.tags && (
+              <div className="mt-6">
+                <p className="type-label text-mist">Fighting style</p>
+                <ul aria-label={`${character.name} fighting style`} className="mt-3 flex flex-wrap gap-2">
+                  {character.tags.map((tag) => (
+                    <li key={tag} className="rounded-full border border-line-strong px-3 py-1 text-sm text-bone">
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             {character.swatches && (
               <div className="mt-auto pt-8">
                 <p className="type-label text-mist">Palette</p>
@@ -92,7 +122,7 @@ export function CharacterRoster() {
       </div>
 
       {/* Select grid */}
-      <div className="lg:order-1">
+      <div className="order-1">
         <div role="tablist" aria-label="Characters" className="grid grid-cols-4 gap-2 sm:gap-3">
           {characters.map((item, i) => (
             <button
@@ -106,7 +136,7 @@ export function CharacterRoster() {
               )}
             >
               <span className={cn('absolute inset-0 transition-[filter] duration-300', i === index ? '' : 'grayscale-[0.6] group-hover:grayscale-0')}>
-                <Monogram character={item} size="sm" />
+                <CharacterArt character={item} size="sm" />
               </span>
               <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/95 to-transparent px-2 pt-6 pb-2 text-left">
                 <span className="block truncate text-xs font-medium text-white sm:text-sm">{item.name}</span>
