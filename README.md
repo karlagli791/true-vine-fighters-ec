@@ -81,6 +81,7 @@ GitHub Actions runs the content check, the build and the type check on every pus
 - Clips are muted. They play only while on screen and never on their own when the reader prefers reduced motion.
 - Phones load a 480p, 30 fps copy of each clip (about a third of the size of the 720p60 master).
 - Every image has alt text, and every control has a visible focus ring.
+- In Windows High Contrast, the selected tab is framed in the system highlight color.
 - The page works without JavaScript: content is server-rendered, and the scroll reveals are pure CSS.
 
 ## Quality checks
