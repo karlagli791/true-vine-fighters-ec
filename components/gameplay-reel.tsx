@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { Pause, Play } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
@@ -70,17 +71,18 @@ export function GameplayReel({ clips }: { clips: Clip[] }) {
   return (
     <div ref={wrapRef} className="overflow-hidden rounded-2xl ring-1 ring-line">
       <div id="clip-panel" role="tabpanel" aria-labelledby={`clip-tab-${clip.id}`} className="relative aspect-video bg-ink-2">
+        {/* The poster is a lazy, optimized image under the video (a poster attribute loads at full size on page load). */}
+        <Image key={`poster-${clip.id}`} src={clip.poster} alt="" fill sizes="(min-width: 1152px) 1152px, 100vw" className="object-cover" />
         <video
           key={clip.id}
           ref={videoRef}
           src={clip.src}
-          poster={clip.poster}
           muted
           loop
           playsInline
           preload="none"
           aria-label={`${clip.label}: ${clip.detail}`}
-          className="size-full object-cover"
+          className="relative size-full object-cover"
         />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-ink/90 to-transparent p-4 sm:p-6">
           <div>

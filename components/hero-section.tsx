@@ -14,7 +14,8 @@ export function HeroSection() {
           src="/images/TS13_trio_title_key_art.jpg"
           alt={heroContent.keyArtAlt}
           fill
-          priority
+          preload
+          fetchPriority="high"
           sizes="100vw"
           className="hero-art object-cover object-[50%_22%]"
         />
