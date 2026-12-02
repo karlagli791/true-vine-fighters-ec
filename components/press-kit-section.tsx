@@ -34,7 +34,7 @@ export function PressKitSection() {
         <div className="flex flex-col gap-4">
           <a
             href={primary.href}
-            download
+            download={primary.filename}
             className="group relative isolate flex flex-col overflow-hidden rounded-2xl border border-sap/40 bg-vine/15 p-7 transition-colors duration-300 hover:border-sap hover:bg-vine/25"
           >
             <span className="flex items-start justify-between gap-6">
@@ -50,7 +50,7 @@ export function PressKitSection() {
             <a
               key={item.href}
               href={item.href}
-              download
+              download={item.filename}
               className="group flex items-center justify-between gap-6 rounded-2xl border border-line-strong p-5 transition-colors duration-300 hover:border-sap hover:bg-ink-2"
             >
               <span>

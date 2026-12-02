@@ -618,10 +618,11 @@ export const pressKit = {
       label: 'Press kit',
       detail: 'Key art, brand mark, six fighter portraits, ten 1920 × 1080 screenshots and a fact sheet',
       href: '/press/true-vine-fighters-press-kit.zip',
+      filename: 'true-vine-fighters-press-kit.zip',
       meta: 'ZIP · 5.8 MB',
     },
-    { label: 'Key art', detail: 'Tachi, Kaze Guren and Tatsuya', href: '/images/TS13_trio_title_key_art.jpg', meta: 'JPG · 1400 × 781' },
-    { label: 'Brand mark', detail: 'The tree-and-vine emblem', href: '/images/B11_brand_mark_tree_vine.jpg', meta: 'JPG · 1400 × 1400' },
+    { label: 'Key art', detail: 'Tachi, Kaze Guren and Tatsuya', href: '/images/TS13_trio_title_key_art.jpg', filename: 'true-vine-fighters-key-art.jpg', meta: 'JPG · 1400 × 781' },
+    { label: 'Brand mark', detail: 'The tree-and-vine emblem', href: '/images/B11_brand_mark_tree_vine.jpg', filename: 'true-vine-fighters-brand-mark.jpg', meta: 'JPG · 1400 × 1400' },
   ],
   note: 'All screenshots and clips are captured from the October 2026 build.',
 }
