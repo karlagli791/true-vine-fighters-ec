@@ -1,20 +1,35 @@
 import { ArrowDownToLine } from 'lucide-react'
+import { CopyButton } from '@/components/copy-button'
 import { SiteSection } from '@/components/site-section'
 import { pressKit } from '@/lib/site-content'
+import { siteUrl } from '@/lib/site-url'
+
+/** The facts as plain text, ready to paste into an article or a notes app. */
+const factSheet = [
+  'True Vine Fighters: fact sheet',
+  '',
+  ...pressKit.facts.map((fact) => `${fact.term}: ${fact.detail}`),
+  '',
+  `Website: ${siteUrl}`,
+  `Press kit: ${siteUrl}${pressKit.downloads[0].href}`,
+].join('\n')
 
 export function PressKitSection() {
   const [primary, ...rest] = pressKit.downloads
   return (
     <SiteSection id="press" tier="Fruit" title="Press Kit" intro={pressKit.intro}>
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-16">
-        <dl className="divide-y divide-line border-y border-line">
-          {pressKit.facts.map((fact) => (
-            <div key={fact.term} className="grid gap-1 py-4 sm:grid-cols-[8rem_1fr] sm:gap-6">
-              <dt className="type-label pt-1 text-gold">{fact.term}</dt>
-              <dd className="text-lg text-bone">{fact.detail}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="flex flex-col gap-6">
+          <dl className="divide-y divide-line border-y border-line">
+            {pressKit.facts.map((fact) => (
+              <div key={fact.term} className="grid gap-1 py-4 sm:grid-cols-[8rem_1fr] sm:gap-6">
+                <dt className="type-label pt-1 text-gold">{fact.term}</dt>
+                <dd className="text-lg text-bone">{fact.detail}</dd>
+              </div>
+            ))}
+          </dl>
+          <CopyButton text={factSheet} label="Copy fact sheet" doneLabel="Fact sheet copied" />
+        </div>
 
         <div className="flex flex-col gap-4">
           <a
