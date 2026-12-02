@@ -1,11 +1,14 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 /**
  * The page's signature: a vine that grows down the left gutter as the reader scrolls.
  * It sprouts a node at every section (labelled Root, Branch or Fruit) and a leaf between them.
  * Desktop only; with reduced motion it is drawn in full from the start.
+ *
+ * Scrolling writes the vine's length straight to the SVG each frame; React re-renders only when
+ * the vine passes a node or a leaf, which is a handful of times per page.
  */
 
 type Node = { y: number; tier: string; title: string }
@@ -28,71 +31,82 @@ function buildPath(height: number) {
   return d
 }
 
+/** A leaf sits halfway between two nodes, or a little past the last one. */
+function leafY(nodes: Node[], index: number) {
+  return index < nodes.length - 1 ? (nodes[index].y + nodes[index + 1].y) / 2 : nodes[index].y + 220
+}
+
 export function VineSpine() {
   const rootRef = useRef<HTMLDivElement>(null)
   const pathRef = useRef<SVGPathElement>(null)
   const [height, setHeight] = useState(0)
   const [nodes, setNodes] = useState<Node[]>([])
-  const [progress, setProgress] = useState(0)
+  // How far the vine has grown, rounded down to the last node or leaf it passed.
+  const [grownTo, setGrownTo] = useState(-1)
+  const layout = useRef({ height: 0, marks: [] as number[] })
+  const updateRef = useRef<() => void>(() => {})
 
-  // Measure the main column and the section anchors.
   useEffect(() => {
     const root = rootRef.current
     const main = root?.parentElement
     if (!root || !main) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
 
+    const update = () => {
+      frame = 0
+      const rect = main.getBoundingClientRect()
+      const progress = reduce.matches ? 1 : Math.max(0, Math.min(1, (window.innerHeight * 0.62 - rect.top) / rect.height))
+      if (pathRef.current) pathRef.current.style.strokeDashoffset = String(1 - progress)
+      const grown = progress * layout.current.height
+      let passed = -1
+      for (const mark of layout.current.marks) if (mark <= grown) passed = mark
+      setGrownTo(passed)
+    }
+    updateRef.current = update
+
+    // Measure the main column and the section anchors.
     const measure = () => {
       const top = main.getBoundingClientRect().top + window.scrollY
+      const measured = Array.from(main.querySelectorAll<HTMLElement>('[data-vine-node]')).map((section) => ({
+        y: section.getBoundingClientRect().top + window.scrollY - top + 112,
+        tier: section.dataset.vineNode ?? '',
+        title: section.querySelector('h2')?.textContent ?? '',
+      }))
+      layout.current = {
+        height: main.scrollHeight,
+        marks: [...measured.map((n) => n.y), ...measured.map((_, i) => leafY(measured, i))].sort((a, b) => a - b),
+      }
       setHeight(main.scrollHeight)
-      setNodes(
-        Array.from(main.querySelectorAll<HTMLElement>('[data-vine-node]')).map((section) => ({
-          y: section.getBoundingClientRect().top + window.scrollY - top + 112,
-          tier: section.dataset.vineNode ?? '',
-          title: section.querySelector('h2')?.textContent ?? '',
-        })),
-      )
+      setNodes(measured)
+      schedule()
+    }
+
+    let frame = 0
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update)
     }
 
     measure()
     const resizeObserver = new ResizeObserver(measure)
     resizeObserver.observe(main)
-    return () => resizeObserver.disconnect()
-  }, [])
-
-  // Grow with scroll.
-  useEffect(() => {
-    const main = rootRef.current?.parentElement
-    if (!main) return
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
-
-    let frame = 0
-    const update = () => {
-      frame = 0
-      if (reduce.matches) {
-        setProgress(1)
-        return
-      }
-      const rect = main.getBoundingClientRect()
-      const reach = window.innerHeight * 0.62 - rect.top
-      setProgress(Math.max(0, Math.min(1, reach / rect.height)))
-    }
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update)
-    }
-
-    update()
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', schedule)
     reduce.addEventListener('change', schedule)
     return () => {
       cancelAnimationFrame(frame)
+      resizeObserver.disconnect()
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
       reduce.removeEventListener('change', schedule)
     }
   }, [])
 
-  const grownTo = progress * height
+  // The grown path mounts after the first measurement; give it its length straight away.
+  useEffect(() => {
+    if (height > 0) updateRef.current()
+  }, [height])
+
+  const d = useMemo(() => (height > 0 ? buildPath(height) : ''), [height])
 
   return (
     <div
@@ -104,36 +118,36 @@ export function VineSpine() {
       {height > 0 && (
         <svg width="88" height={height} viewBox={`0 0 88 ${height}`} className="overflow-visible">
           {/* The full vine, faint, so the path ahead is legible. */}
-          <path d={buildPath(height)} fill="none" stroke="var(--color-line)" strokeWidth="1.5" />
-          {/* The grown vine. */}
+          <path d={d} fill="none" stroke="var(--color-line)" strokeWidth="1.5" />
+          {/* The grown vine; its dash offset is set from scroll, outside React. */}
           <path
             ref={pathRef}
-            d={buildPath(height)}
+            d={d}
             fill="none"
             stroke="var(--color-vine)"
             strokeWidth="2.5"
             strokeLinecap="round"
             pathLength={1}
             strokeDasharray="1"
-            strokeDashoffset={1 - progress}
+            strokeDashoffset={1}
           />
           {nodes.map((node, index) => {
             const reached = grownTo >= node.y
-            const leafY = index < nodes.length - 1 ? (node.y + nodes[index + 1].y) / 2 : node.y + 220
+            const leaf = leafY(nodes, index)
             const leafSide = index % 2 === 0 ? 1 : -1
             return (
               <g key={`${node.tier}-${node.y}`}>
                 <ellipse
                   cx={X + leafSide * 16}
-                  cy={leafY}
+                  cy={leaf}
                   rx="13"
                   ry="5"
-                  transform={`rotate(${leafSide * -28} ${X + leafSide * 16} ${leafY})`}
+                  transform={`rotate(${leafSide * -28} ${X + leafSide * 16} ${leaf})`}
                   fill="var(--color-sap)"
                   style={{
-                    opacity: grownTo >= leafY ? 0.75 : 0,
-                    transform: grownTo >= leafY ? undefined : 'scale(0.4)',
-                    transformOrigin: `${X}px ${leafY}px`,
+                    opacity: grownTo >= leaf ? 0.75 : 0,
+                    transform: grownTo >= leaf ? undefined : 'scale(0.4)',
+                    transformOrigin: `${X}px ${leaf}px`,
                     transition: 'opacity 500ms var(--ease-grow), transform 500ms var(--ease-grow)',
                   }}
                 />
