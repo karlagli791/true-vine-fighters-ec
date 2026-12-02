@@ -1,7 +1,7 @@
 // Checks that lib/site-content.ts only points at things that exist: every image, clip, poster and
-// download in public/ (including each clip's 480p phone copy), every clip or nation a dossier links
-// to, and every section the nav links to. Runs in CI before the build; needs Node 23.6+ to import
-// the .ts file directly.
+// download in public/ (including each clip’s 480p phone copy), the file name each download saves
+// under, every clip or nation a dossier links to, and every section the nav links to. Runs in CI
+// before the build; needs Node 23.6+ to import the .ts file directly.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -48,7 +48,15 @@ for (const character of content.characters) {
   if (character.nation && !nationIds.has(character.nation)) problems.push(`${character.name}: nation "${character.nation}" does not exist`)
 }
 
-// 4. Every in-page nav link lands on a section id declared in a component or page.
+// 4. Each download saves under a plain file name with the same type as the file itself.
+for (const item of content.pressKit.downloads) {
+  if (!item.filename) continue
+  const ext = (name) => name.replace(/[?#].*$/, '').split('.').pop().toLowerCase()
+  if (!/^[a-z0-9][a-z0-9.-]*$/.test(item.filename)) problems.push(`pressKit ${item.label}: "${item.filename}" should be lowercase letters, digits, dots and hyphens`)
+  else if (ext(item.filename) !== ext(item.href)) problems.push(`pressKit ${item.label}: saves as .${ext(item.filename)} but the file is .${ext(item.href)}`)
+}
+
+// 5. Every in-page nav link lands on a section id declared in a component or page.
 const sources = ['components', 'app']
   .flatMap((dir) =>
     readdirSync(join(root, dir))
