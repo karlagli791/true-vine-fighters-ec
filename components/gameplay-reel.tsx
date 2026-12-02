@@ -28,6 +28,8 @@ export function GameplayReel({ clips }: { clips: Clip[] }) {
       setIndex(next)
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       wrapRef.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
+      // Keyboard users land on the clip's tab, not back at the link they followed.
+      document.getElementById(`clip-tab-${clips[next].id}`)?.focus({ preventScroll: true })
     }
     openFromHash()
     window.addEventListener('hashchange', openFromHash)
