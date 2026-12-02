@@ -3,7 +3,7 @@ import { devLog } from '@/lib/site-content'
 
 export function DevLogSection() {
   return (
-    <SiteSection id="dev-log" number="07" title="Dev Log">
+    <SiteSection id="dev-log" tier="Fruit" title="Dev Log">
       <ol className="relative mx-auto max-w-2xl border-l border-vine/60 pl-10">
         {devLog.map((entry) => (
           <li key={entry.dateTime} className="relative pb-10 last:pb-0">

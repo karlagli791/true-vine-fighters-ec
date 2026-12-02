@@ -54,7 +54,7 @@ function CharacterCard({ name, role, description, element, swatches }: Character
 
 export function CharactersSection() {
   return (
-    <SiteSection id="characters" number="02" title="Characters">
+    <SiteSection id="characters" tier="Branch" title="Characters">
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {characters.map((character) => (
           <CharacterCard key={character.name} {...character} />

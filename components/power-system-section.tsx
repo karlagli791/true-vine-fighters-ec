@@ -4,7 +4,7 @@ import { powerSystem } from '@/lib/site-content'
 
 export function PowerSystemSection() {
   return (
-    <SiteSection id="power-system" number="03" title="Power System" intro={powerSystem.intro}>
+    <SiteSection id="power-system" tier="Root" title="Power System" intro={powerSystem.intro}>
       <div className="relative isolate">
         <Image
           src="/images/B11_brand_mark_tree_vine.jpg"

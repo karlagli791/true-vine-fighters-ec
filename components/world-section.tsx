@@ -24,7 +24,7 @@ function RootList({ label, roots }: VineList) {
 
 export function WorldSection() {
   return (
-    <SiteSection id="world" number="01" title="The World" intro={worldContent.intro}>
+    <SiteSection id="world" tier="Root" title="The World" intro={worldContent.intro}>
       <div className="grid gap-6 md:grid-cols-2">
         <RootList {...worldContent.trueVine} />
         <RootList {...worldContent.falseVine} />

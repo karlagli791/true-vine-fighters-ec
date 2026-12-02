@@ -1,7 +1,7 @@
 export const navItems = [
   { label: 'The World', href: '#world' },
-  { label: 'Characters', href: '#characters' },
   { label: 'Power', href: '#power-system' },
+  { label: 'Characters', href: '#characters' },
   { label: 'Themes', href: '#themes' },
   { label: 'Gameplay', href: '#gameplay' },
   { label: 'Art', href: '#art-direction' },

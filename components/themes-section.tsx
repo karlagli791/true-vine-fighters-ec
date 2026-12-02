@@ -3,7 +3,7 @@ import { themes } from '@/lib/site-content'
 
 export function ThemesSection() {
   return (
-    <SiteSection id="themes" number="04" title="Themes">
+    <SiteSection id="themes" tier="Branch" title="Themes">
       <ul className="flex flex-col gap-10 text-center">
         {themes.map((theme) => (
           <li key={theme.first} className="font-display text-4xl leading-tight text-balance sm:text-6xl lg:text-7xl">

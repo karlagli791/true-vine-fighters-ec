@@ -3,7 +3,7 @@ import { gameplay } from '@/lib/site-content'
 
 export function GameplaySection() {
   return (
-    <SiteSection id="gameplay" number="05" title="Gameplay" intro={gameplay.intro}>
+    <SiteSection id="gameplay" tier="Branch" title="Gameplay" intro={gameplay.intro}>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {gameplay.features.map((feature) => (
           <li key={feature.title} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">

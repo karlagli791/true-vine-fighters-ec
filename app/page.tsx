@@ -23,8 +23,8 @@ export default function Page() {
       <main id="main">
         <HeroSection />
         <WorldSection />
-        <CharactersSection />
         <PowerSystemSection />
+        <CharactersSection />
         <ThemesSection />
         <GameplaySection />
         <ArtDirectionSection />

@@ -4,7 +4,7 @@ import { artDirection } from '@/lib/site-content'
 
 export function ArtDirectionSection() {
   return (
-    <SiteSection id="art-direction" number="06" title="Art Direction">
+    <SiteSection id="art-direction" tier="Fruit" title="Art Direction">
       <ul className="mx-auto grid max-w-4xl gap-3 sm:grid-cols-2">
         {artDirection.principles.map((principle) => (
           <li
