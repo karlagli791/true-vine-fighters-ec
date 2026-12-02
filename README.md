@@ -20,7 +20,7 @@ The public site for **True Vine Fighters**, a 3D anime arena fighter in developm
 | Hero | Key art and the one-line premise |
 | The World | The True Vine and the False Vine, plus an atlas of five nations you can browse with the keyboard |
 | Power System | Root → Branch → Fruit, with a root switch that regrows the same fire from either vine, and a slider that turns healing water to ice |
-| Characters | A select-screen roster using the in-game portraits, each fighter’s title and fighting style from the build, and a link to their clip |
+| Characters | A select-screen roster using the in-game portraits, each fighter’s title and fighting style from the build, and links to their clip or nation |
 | Themes | The three tensions the story runs on |
 | Gameplay | Eight clips recorded from the build, played as a reel that moves on when each clip ends, an annotated HUD, a command list, a frame-by-frame super and a nine-screen gallery |
 | Art Direction | The shading rules and stage art |
