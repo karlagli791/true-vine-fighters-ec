@@ -616,7 +616,7 @@ export const pressKit = {
   downloads: [
     {
       label: 'Press kit',
-      detail: 'Key art, brand mark, six fighter portraits, ten 1920 × 1080 screenshots and a fact sheet',
+      detail: 'Key art, brand mark, fighter portraits from the select screen, ten 1920 × 1080 screenshots and a fact sheet',
       href: '/press/true-vine-fighters-press-kit.zip',
       filename: 'true-vine-fighters-press-kit.zip',
       meta: 'ZIP · 5.8 MB',
