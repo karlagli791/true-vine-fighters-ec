@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Dela_Gothic_One, IBM_Plex_Mono, Zen_Kaku_Gothic_New } from 'next/font/google'
+import { siteUrl } from '@/lib/site-url'
 import './globals.css'
 
 const displayFont = Dela_Gothic_One({
@@ -24,10 +25,29 @@ const monoFont = IBM_Plex_Mono({
   display: 'swap',
 })
 
+const description =
+  'True Vine Fighters is a 3D anime arena fighter set in True Vine, a spiritually grounded fantasy saga. Is your power rooted in mercy or wrath?'
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: 'True Vine Fighters | 3D anime arena fighter',
-  description:
-    'True Vine Fighters is a 3D anime arena fighter set in True Vine, a spiritually grounded fantasy saga. Is your power rooted in mercy or wrath?',
+  description,
+  applicationName: 'True Vine Fighters',
+  keywords: ['True Vine Fighters', 'anime fighting game', '3D arena fighter', 'Unity', 'indie game', 'game development'],
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    url: '/',
+    siteName: 'True Vine Fighters',
+    title: 'True Vine Fighters',
+    description,
+    locale: 'en_US',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'True Vine Fighters',
+    description,
+  },
 }
 
 export const viewport: Viewport = {
