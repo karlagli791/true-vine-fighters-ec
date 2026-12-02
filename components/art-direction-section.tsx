@@ -1,4 +1,4 @@
-import { ImageSlot } from '@/components/image-slot'
+import { ArtGallery } from '@/components/art-gallery'
 import { SiteSection } from '@/components/site-section'
 import { artDirection } from '@/lib/site-content'
 
@@ -26,13 +26,9 @@ export function ArtDirectionSection() {
         ))}
       </ul>
 
-      <ul className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
-        {artDirection.gallery.map((slot, index) => (
-          <li key={`${slot.label}-${index}`}>
-            <ImageSlot label={slot.label} className="aspect-video w-full" />
-          </li>
-        ))}
-      </ul>
+      <div className="mt-14">
+        <ArtGallery items={artDirection.gallery} />
+      </div>
     </SiteSection>
   )
 }

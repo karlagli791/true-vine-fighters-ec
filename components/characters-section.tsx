@@ -1,11 +1,29 @@
-import { ImageSlot } from '@/components/image-slot'
 import { SiteSection } from '@/components/site-section'
 import { characters, type Character } from '@/lib/site-content'
 
+const FALLBACK_PORTRAIT_HEX = '#2e7d4f'
+
+function isLightColor(hex: string) {
+  const value = parseInt(hex.slice(1), 16)
+  const red = (value >> 16) & 255
+  const green = (value >> 8) & 255
+  const blue = value & 255
+  return 0.299 * red + 0.587 * green + 0.114 * blue > 160
+}
+
 function CharacterCard({ name, role, description, element, swatches }: Character) {
+  const portraitHex = swatches?.[0]?.hex ?? FALLBACK_PORTRAIT_HEX
+  const initialColorClass = isLightColor(portraitHex) ? 'text-night' : 'text-white'
+
   return (
     <li className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
-      <ImageSlot label="Portrait" className="aspect-[3/4] rounded-none border-x-0 border-t-0" />
+      <div
+        aria-hidden="true"
+        className="flex aspect-[3/4] items-center justify-center"
+        style={{ background: `radial-gradient(circle at 50% 40%, ${portraitHex}, #070a08 130%)` }}
+      >
+        <span className={`font-display text-8xl ${initialColorClass}`}>{name.charAt(0)}</span>
+      </div>
       <div className="flex flex-1 flex-col p-5">
         <h3 className="font-display text-xl text-white">{name}</h3>
         <p className="mt-1 text-sm text-gold">{role}</p>

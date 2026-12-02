@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { SiteSection } from '@/components/site-section'
 import { worldContent } from '@/lib/site-content'
 
@@ -35,7 +36,21 @@ export function WorldSection() {
             key={nation.name}
             className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]"
           >
-            <div aria-hidden="true" className="h-32 w-full" style={{ background: nation.accent }} />
+            <div aria-hidden="true" className="relative h-32 w-full overflow-hidden">
+              {nation.image && (
+                <Image
+                  src={nation.image}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              )}
+              <div
+                className="absolute inset-0"
+                style={{ background: nation.accent, opacity: nation.image ? 0.7 : 1 }}
+              />
+            </div>
             <div className="flex flex-1 flex-col p-6">
               <h3 className="font-display text-xl text-white text-balance">{nation.name}</h3>
               {nation.subtitle && (

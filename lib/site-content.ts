@@ -37,6 +37,7 @@ export const worldContent = {
       description:
         'Called to righteous power and to protect the weak, now ruled by fear and brutality.',
       accent: 'linear-gradient(135deg, #f0791f 0%, #120808 55%, #c4161c 100%)',
+      image: '/images/R1_raikoku_arena_aerial.jpg',
     },
     {
       name: 'Banky’s nation',
@@ -51,6 +52,7 @@ export const worldContent = {
       description:
         'Keepers of doctrine, home of the Faith crest, the Royal Guard and the Eternity Gate. White stone built around living trees.',
       accent: 'linear-gradient(135deg, #f3eee2 0%, #a89f88 100%)',
+      image: '/images/F1_faith_imperial_avenue_day.jpg',
     },
     {
       name: 'Leao’s Unity nation',
@@ -260,12 +262,26 @@ export const artDirection = {
     },
   ],
   gallery: [
-    { label: 'Stage art' },
-    { label: 'Stage art' },
-    { label: 'Stage art' },
-    { label: 'In-game capture' },
-    { label: 'In-game capture' },
-    { label: 'In-game capture' },
+    {
+      src: '/images/S01a_kazekure_mountain_path_prayer_stones_banners.jpg',
+      alt: 'Stone steps climbing a misty mountain to a temple with a torii gate, prayer stones and banners',
+      caption: 'Kazekure mountain path',
+    },
+    {
+      src: '/images/F1_faith_imperial_avenue_day.jpg',
+      alt: 'Grand white stone avenue of the Faith nation under a blue sky, with a tall arch and blue banners',
+      caption: 'Faith imperial avenue',
+    },
+    {
+      src: '/images/R1_raikoku_arena_aerial.jpg',
+      alt: 'Aerial view of the Raikoku arena under red-orange skies, with crowds in tiered stands around a sand ring',
+      caption: 'Raikoku arena',
+    },
+    {
+      src: '/images/TempleGarden_4K.jpg',
+      alt: 'Two fighters facing off in a sunlit temple garden beside a pagoda and cherry trees',
+      caption: 'Temple Garden',
+    },
   ],
 }
 

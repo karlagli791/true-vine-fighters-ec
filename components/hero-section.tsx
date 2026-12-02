@@ -1,4 +1,4 @@
-import { ImageSlot } from '@/components/image-slot'
+import Image from 'next/image'
 import { VineArt } from '@/components/vine-art'
 import { heroContent } from '@/lib/site-content'
 
@@ -43,7 +43,17 @@ export function HeroSection() {
           </div>
           <p className="mt-6 text-sm text-stone-400">{heroContent.whereToSee}</p>
         </div>
-        <ImageSlot label="Key art" className="aspect-[4/5] w-full lg:aspect-[3/4]" />
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-white/10 lg:aspect-[3/4]">
+          <Image
+            src="/images/TS13_trio_title_key_art.jpg"
+            alt="Three fighters in combat stances: a purple-haired fighter in a fox mask casting lightning, a white-robed fighter wielding a blazing red blade, and a blue-haired fighter with ice wings."
+            fill
+            priority
+            sizes="(min-width: 1024px) 45vw, 100vw"
+            className="object-cover"
+          />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-night/90 via-night/20 to-transparent" />
+        </div>
       </div>
     </section>
   )
