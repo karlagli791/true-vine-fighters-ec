@@ -52,14 +52,14 @@ export function SiteSection({
           <div>
             <p className="type-label flex items-center gap-3 text-gold" style={{ justifyContent: centered ? 'center' : undefined }}>
               <span>{tier}</span>
-              <span aria-hidden="true" className="h-px w-8 bg-gold/50" />
+              <span aria-hidden="true" className="reveal-rule h-px w-8 bg-gold/50" />
               <span className="text-mist">{tierMeaning[tier]}</span>
             </p>
-            <h2 id={titleId} className="type-h2 mt-5 text-white text-balance">
+            <h2 id={titleId} className="reveal-up type-h2 mt-5 text-white text-balance">
               {title}
             </h2>
           </div>
-          {intro && <div className="type-lede text-mist text-pretty">{intro}</div>}
+          {intro && <div className="reveal-up type-lede text-mist text-pretty">{intro}</div>}
         </header>
         <div className="mt-16">{children}</div>
       </div>

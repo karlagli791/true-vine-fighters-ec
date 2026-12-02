@@ -1,5 +1,6 @@
 import { SiteSection } from '@/components/site-section'
 import { powerSystem } from '@/lib/site-content'
+import { HeartSlider, RootSwitch } from '@/components/root-switch'
 
 /** Root, branch, fruit drawn as one growing line: roots below the ground, a branch, a fruit. */
 function GrowthDiagram() {
@@ -43,35 +44,13 @@ export function PowerSystemSection() {
 
       <div className="mt-20">
         <h3 className="type-h3 text-white">{sameBranch.heading}</h3>
-        <div className="mt-6 grid overflow-hidden rounded-2xl border border-line md:grid-cols-2">
-          <div className="relative isolate overflow-hidden bg-[linear-gradient(180deg,rgb(224_88_42/0.2),transparent_70%)] p-8 sm:p-10">
-            <svg aria-hidden="true" viewBox="0 0 60 120" className="absolute top-6 right-8 -z-10 h-32 text-ember/70" fill="currentColor">
-              <path d="M30 2 C 34 30, 46 44, 44 70 C 42 96, 36 110, 30 118 C 24 110, 18 96, 16 70 C 14 44, 26 30, 30 2 Z" />
-            </svg>
-            <p className="type-label text-ember">{sameBranch.trueFire.label}</p>
-            <ul className="mt-6 flex flex-col gap-1">
-              {sameBranch.trueFire.words.map((word) => (
-                <li key={word} className="font-display text-3xl text-white sm:text-4xl">
-                  {word}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="relative isolate overflow-hidden border-t border-line bg-[linear-gradient(180deg,rgb(122_75_176/0.24),transparent_70%)] p-8 sm:p-10 md:border-t-0 md:border-l">
-            <svg aria-hidden="true" viewBox="0 0 120 120" className="absolute top-6 right-8 -z-10 h-32 text-blight/80" fill="currentColor">
-              <path d="M60 4 L 70 40 L 104 18 L 82 52 L 116 64 L 78 74 L 96 112 L 60 86 L 26 114 L 42 74 L 4 66 L 38 52 L 14 16 L 50 40 Z" />
-            </svg>
-            <p className="type-label text-[#b48ee0]">{sameBranch.falseFire.label}</p>
-            <ul className="mt-6 flex flex-col gap-1">
-              {sameBranch.falseFire.words.map((word) => (
-                <li key={word} className="font-display text-3xl text-white sm:text-4xl">
-                  {word}
-                </li>
-              ))}
-            </ul>
-          </div>
+        <p className="mt-3 max-w-2xl leading-relaxed text-mist">Switch the root and watch the same fire bear different fruit.</p>
+        <div className="mt-8">
+          <RootSwitch />
         </div>
-        <p className="type-lede mt-8 max-w-3xl text-mist text-pretty">{powerSystem.evolves}</p>
+        <div className="mt-6">
+          <HeartSlider />
+        </div>
       </div>
 
       <dl className="mt-20 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">

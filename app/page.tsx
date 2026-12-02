@@ -7,6 +7,8 @@ import { PowerSystemSection } from '@/components/power-system-section'
 import { PremiseSection } from '@/components/premise-section'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteNav } from '@/components/site-nav'
+import { StructuredData } from '@/components/structured-data'
+import { PressKitSection } from '@/components/press-kit-section'
 import { TechStackSection } from '@/components/tech-stack-section'
 import { ThemesSection } from '@/components/themes-section'
 import { VineSpine } from '@/components/vine-spine'
@@ -21,6 +23,7 @@ export default function Page() {
       >
         Skip to content
       </a>
+      <StructuredData />
       <SiteNav />
       <HeroSection />
       <main id="main" className="relative">
@@ -34,6 +37,7 @@ export default function Page() {
         <ArtDirectionSection />
         <DevLogSection />
         <TechStackSection />
+        <PressKitSection />
       </main>
       <SiteFooter />
     </>
