@@ -382,7 +382,7 @@ export const gameplay = {
     caption: 'Tachi vs Tatsuya at War Camp, the Raikoku royal training yard, at night. Select a marker or a name to read the HUD.',
     spots: [
       { id: 'health', x: 22, y: 8, label: 'Health', detail: 'Each fighter’s health bar, with the portrait, name and element sign beside it.' },
-      { id: 'round', x: 50, y: 10, label: 'Round', detail: 'The round marker and timer at the centre of the screen.' },
+      { id: 'round', x: 50, y: 10, label: 'Round', detail: 'The round marker and timer at the center of the screen.' },
       { id: 'gauges', x: 33, y: 19, label: 'Gauges', detail: 'Stun, dodge, heavy and guard. Stamina is spent only on dodges; guarding has its own gauge.' },
       { id: 'team', x: 4, y: 21, label: 'Team', detail: 'Your two assists, with the bond and substitution meters. Teams are one main fighter plus two assists.' },
       { id: 'follow-up', x: 15, y: 24, label: 'Y follow-up', detail: 'Every fighter has one extra Y follow-up. Tachi’s is Storm Palm.' },

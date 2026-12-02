@@ -13,7 +13,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 
 type Node = { y: number; tier: string; title: string }
 
-const X = 44 // centre line of the vine inside its 88px gutter
+const X = 44 // center line of the vine inside its 88px gutter
 const SWAY = 14
 
 function buildPath(height: number) {
