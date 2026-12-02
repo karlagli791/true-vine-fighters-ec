@@ -4,10 +4,12 @@ import { DevLogSection } from '@/components/dev-log-section'
 import { GameplaySection } from '@/components/gameplay-section'
 import { HeroSection } from '@/components/hero-section'
 import { PowerSystemSection } from '@/components/power-system-section'
+import { PremiseSection } from '@/components/premise-section'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteNav } from '@/components/site-nav'
 import { TechStackSection } from '@/components/tech-stack-section'
 import { ThemesSection } from '@/components/themes-section'
+import { VineSpine } from '@/components/vine-spine'
 import { WorldSection } from '@/components/world-section'
 
 export default function Page() {
@@ -20,8 +22,10 @@ export default function Page() {
         Skip to content
       </a>
       <SiteNav />
-      <main id="main">
-        <HeroSection />
+      <HeroSection />
+      <main id="main" className="relative">
+        <VineSpine />
+        <PremiseSection />
         <WorldSection />
         <PowerSystemSection />
         <CharactersSection />

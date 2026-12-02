@@ -1,22 +1,36 @@
-export const navItems = [
-  { label: 'The World', href: '#world' },
-  { label: 'Power', href: '#power-system' },
-  { label: 'Characters', href: '#characters' },
-  { label: 'Themes', href: '#themes' },
-  { label: 'Gameplay', href: '#gameplay' },
-  { label: 'Art', href: '#art-direction' },
-  { label: 'Dev Log', href: '#dev-log' },
-  { label: 'Tech', href: '#how-its-built' },
+export type NavItem = { label: string; href: string; tier: 'Root' | 'Branch' | 'Fruit' }
+
+export const navItems: NavItem[] = [
+  { label: 'The World', href: '#world', tier: 'Root' },
+  { label: 'Power', href: '#power-system', tier: 'Root' },
+  { label: 'Characters', href: '#characters', tier: 'Branch' },
+  { label: 'Themes', href: '#themes', tier: 'Branch' },
+  { label: 'Gameplay', href: '#gameplay', tier: 'Branch' },
+  { label: 'Art', href: '#art-direction', tier: 'Fruit' },
+  { label: 'Dev Log', href: '#dev-log', tier: 'Fruit' },
+  { label: 'Tech', href: '#how-its-built', tier: 'Fruit' },
 ]
 
 export const heroContent = {
   title: 'True Vine Fighters',
+  kicker: '3D anime arena fighter · In development',
   tagline: 'True power flows from the true vine.',
-  whatItIs:
-    'True Vine Fighters is a 3D anime arena fighter set in True Vine, a spiritually grounded fantasy saga. At its heart are two royal brothers: Kintaro, the gentle elder son who stays rooted in the True Vine, and Koji, his fierce younger brother, hungry for strength and drawn toward wrath. A fracture between them shapes the fate of seven nations, as Kintaro sets out to restore the world through mercy rather than force.',
+  keyArtAlt:
+    'Key art of three fighters on a stone rampart at dusk: Tachi casting violet lightning, Kaze Guren holding a blazing red blade, and Tatsuya with wings of ice.',
+  /** Fighters in the key art, left to right, with their horizontal position in the image. */
+  lineup: [
+    { name: 'Tachi', element: 'Storm', x: '24%' },
+    { name: 'Kaze Guren', element: 'Wind and fire', x: '50%' },
+    { name: 'Tatsuya', element: 'Ice', x: '80%' },
+  ],
+}
+
+export const premise = {
+  heading: 'Two brothers. Seven nations. One question.',
+  body: 'True Vine Fighters is a 3D anime arena fighter set in True Vine, a spiritually grounded fantasy saga. At its heart are two royal brothers: Kintaro, the gentle elder son who stays rooted in the True Vine, and Koji, his fierce younger brother, hungry for strength and drawn toward wrath. A fracture between them shapes the fate of seven nations, as Kintaro sets out to restore the world through mercy rather than force.',
+  question: 'Mercy or wrath?',
   whyItMatters:
-    'It is a fighting game where the question is not only who is stronger, but what your power is rooted in: mercy or wrath.',
-  whereToSee: 'Where to see it or read more: Coming soon.',
+    'It is a fighting game where the question is not only who is stronger, but what your power is rooted in.',
 }
 
 export const worldContent = {
@@ -316,5 +330,5 @@ export const techStack = [
 export const footerContent = {
   status: 'True Vine Fighters: in development',
   githubLabel: 'View the code on GitHub',
-  githubHref: '#',
+  githubHref: 'https://github.com/karlagli791/true-vine-fighters-ec',
 }
