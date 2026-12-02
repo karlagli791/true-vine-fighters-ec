@@ -58,8 +58,8 @@ export function SiteNav() {
         scrolled ? 'border-b border-line bg-ink/85 backdrop-blur-md' : 'border-b border-transparent',
       )}
     >
-      <nav aria-label="Page sections" className="mx-auto flex max-w-6xl items-center gap-6 px-5 py-3 sm:px-8 lg:pl-24">
-        <a href="#top" className="flex shrink-0 items-center gap-3 rounded-md font-display text-base text-white">
+      <nav aria-label="Page sections" className="mx-auto flex max-w-6xl items-center gap-6 px-5 py-3 max-[359px]:gap-3 max-[359px]:px-4 sm:px-8 lg:pl-24">
+        <a href="#top" className="flex shrink-0 items-center gap-3 rounded-md max-[359px]:gap-2 font-display text-base text-white max-[359px]:text-sm">
           <Image
             src="/images/B11_brand_mark_tree_vine.jpg"
             alt=""
