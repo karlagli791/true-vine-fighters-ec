@@ -50,7 +50,7 @@ export function HudAnatomy() {
       </div>
 
       <div className="flex flex-col">
-        <p className="type-label text-gold">HUD anatomy</p>
+        <h3 className="type-label text-gold">HUD anatomy</h3>
         <div
           id="hud-panel"
           role="tabpanel"

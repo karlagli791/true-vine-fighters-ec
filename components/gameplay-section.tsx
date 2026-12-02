@@ -24,7 +24,7 @@ export function GameplaySection() {
       <div className="mt-20 grid gap-12 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:items-start">
         <SuperScrubber />
         <div className="rounded-2xl border border-vine/40 bg-vine/10 p-8 lg:mt-16">
-          <p className="type-label text-sap">On the roadmap</p>
+          <h3 className="type-label text-sap">On the roadmap</h3>
           <ul className="mt-5 flex flex-col gap-4">
             {gameplay.roadmap.map((item) => (
               <li key={item} className="flex gap-3 leading-relaxed text-bone">
@@ -37,7 +37,7 @@ export function GameplaySection() {
       </div>
 
       <div className="mt-20">
-        <p className="type-label text-gold">Screens from the build</p>
+        <h3 className="type-label text-gold">Screens from the build</h3>
         <div className="mt-6">
           <ArtGallery items={gameplay.screens} columns={3} />
         </div>

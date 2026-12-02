@@ -36,7 +36,7 @@ export function ArtDirectionSection() {
       </div>
 
       <div className="mt-20">
-        <p className="type-label text-gold">Stage art</p>
+        <h3 className="type-label text-gold">Stage art</h3>
         <div className="mt-6">
           <ArtGallery items={artDirection.gallery} />
         </div>

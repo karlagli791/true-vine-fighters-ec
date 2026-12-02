@@ -14,7 +14,7 @@ export function NationAtlas() {
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)]">
       <div>
-        <p className="type-label text-mist">{worldContent.nationsNote}</p>
+        <h3 className="type-label text-mist">{worldContent.nationsNote}</h3>
         <div role="tablist" aria-orientation="vertical" aria-label="Nations" className="mt-4 flex flex-col gap-1.5">
           {nations.map((item, i) => (
             <button

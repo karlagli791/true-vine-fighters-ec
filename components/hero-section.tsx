@@ -40,7 +40,7 @@ export function HeroSection() {
           ))}
         </p>
         <h1 id="hero-title" className="hero-rise type-hero mt-5 text-white [animation-delay:120ms]">
-          True Vine
+          True Vine{' '}
           <br />
           Fighters
         </h1>

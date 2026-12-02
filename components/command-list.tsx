@@ -15,7 +15,7 @@ export function CommandList() {
   return (
     <div className="panel overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line px-5 py-4 sm:px-6">
-        <p className="type-label text-gold">Command list</p>
+        <h3 className="type-label text-gold">Command list</h3>
         <div role="tablist" aria-label="Mechanics" className="flex flex-wrap gap-1">
           {groups.map((g, i) => (
             <button
