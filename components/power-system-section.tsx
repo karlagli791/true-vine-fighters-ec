@@ -28,7 +28,7 @@ function GrowthDiagram() {
 export function PowerSystemSection() {
   const { sameBranch } = powerSystem
   return (
-    <SiteSection id="power-system" tier="Root" title="Power System" intro="Root, branch, fruit. The heart decides what an element becomes.">
+    <SiteSection id="power-system" tier="Root" title="Power System" intro={powerSystem.intro}>
       <GrowthDiagram />
       <ol className="grid gap-4 md:-mt-2 md:grid-cols-3">
         {powerSystem.steps.map((step, i) => (
@@ -44,7 +44,7 @@ export function PowerSystemSection() {
 
       <div className="mt-20">
         <h3 className="type-h3 text-white">{sameBranch.heading}</h3>
-        <p className="mt-3 max-w-2xl leading-relaxed text-mist">Switch the root and watch the same fire bear different fruit.</p>
+        <p className="mt-3 max-w-2xl leading-relaxed text-mist">{sameBranch.lead}</p>
         <div className="mt-8">
           <RootSwitch />
         </div>

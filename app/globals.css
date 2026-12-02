@@ -143,8 +143,10 @@
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
     }
   }
 }
@@ -201,11 +203,15 @@
     transform: none;
   }
 }
-.hero-art {
-  animation: hero-settle 1.6s var(--ease-grow) both;
-}
-.hero-rise {
-  animation: hero-rise 0.9s var(--ease-grow) both;
+/* In the components layer so the [animation-delay:…] utilities on each hero line can stagger them;
+   unlayered, the animation shorthand here would reset every delay to 0. */
+@layer components {
+  .hero-art {
+    animation: hero-settle 1.6s var(--ease-grow) both;
+  }
+  .hero-rise {
+    animation: hero-rise 0.9s var(--ease-grow) both;
+  }
 }
 
 /*

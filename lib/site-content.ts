@@ -260,7 +260,7 @@ export const characters: Character[] = [
 ]
 
 export const powerSystem = {
-  intro: 'Root, branch, fruit.',
+  intro: 'Root, branch, fruit. The heart decides what an element becomes.',
   steps: [
     {
       step: 'Step 1',
@@ -283,6 +283,7 @@ export const powerSystem = {
   ],
   sameBranch: {
     heading: 'Same branch, different root',
+    lead: 'Switch the root and watch the same fire bear different fruit.',
     trueFire: { label: 'True Vine fire', words: ['Precise', 'Protective', 'Cleansing'] },
     falseFire: { label: 'False Vine fire', words: ['Explosive', 'Devouring'] },
   },
@@ -551,7 +552,7 @@ export const devLog: { dateTime: string; label: string; tag: LogTag; text: strin
 
 export const tourStats = {
   heading: 'October 14 player tour',
-  detail: 'One automated run through menus, character select and five arcade matches on the release build.',
+  detail: 'One automated run through menus, character select and five matches on the release build.',
   stats: [
     { value: '267', label: 'Screens captured' },
     { value: '0', label: 'Errors' },
