@@ -107,6 +107,18 @@ export function GameplayReel({ clips }: { clips: Clip[] }) {
       <div id="clip-panel" role="tabpanel" aria-labelledby={`clip-tab-${clip.id}`} className="relative aspect-video bg-ink-2">
         {/* The poster is a lazy, optimized image under the video (a poster attribute loads at full size on page load). */}
         <Image key={`poster-${clip.id}`} src={clip.poster} alt="" fill sizes="(min-width: 1152px) 1152px, 100vw" className="object-cover" />
+        {/* Once the reel is on screen, fetch the next clip's poster so the hand-off never shows an empty frame. */}
+        {visible && (
+          <Image
+            key={`next-poster-${clips[(index + 1) % clips.length].id}`}
+            src={clips[(index + 1) % clips.length].poster}
+            alt=""
+            fill
+            sizes="(min-width: 1152px) 1152px, 100vw"
+            loading="eager"
+            className="invisible"
+          />
+        )}
         <video
           key={clip.id}
           ref={videoRef}
