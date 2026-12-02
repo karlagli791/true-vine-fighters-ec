@@ -1,6 +1,6 @@
 'use client'
 
-import { Check, Copy, Link2 } from 'lucide-react'
+import { Check, Copy, Link2, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { cn } from '@/lib/utils'
 
@@ -41,19 +41,20 @@ export function CopyButton({
   }
 
   const message = state === 'done' ? doneLabel : state === 'failed' ? failedLabel : label
-  const Icon = state === 'done' ? Check : compact ? Link2 : Copy
+  const Icon = state === 'done' ? Check : state === 'failed' ? X : compact ? Link2 : Copy
 
   return (
     <button
       type="button"
       onClick={copy}
-      title={compact ? label : undefined}
+      // The compact button has no visible text, so its tooltip carries the outcome.
+      title={compact ? message : undefined}
       className={cn(
         'inline-flex shrink-0 items-center gap-2 rounded-full border border-line-strong text-bone transition-colors duration-200 hover:border-sap hover:text-sap',
         compact ? 'size-12 justify-center' : 'self-start px-4 py-2 text-sm',
       )}
     >
-      <Icon aria-hidden="true" className={cn('size-4', state === 'done' && 'text-sap')} />
+      <Icon aria-hidden="true" className={cn('size-4', state === 'done' && 'text-sap', state === 'failed' && 'text-ember')} />
       <span aria-live="polite" className={cn(compact && 'sr-only')}>
         {message}
       </span>

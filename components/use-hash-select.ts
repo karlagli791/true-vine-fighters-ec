@@ -21,7 +21,12 @@ export function useHashSelect(
 
   useEffect(() => {
     function open() {
-      const hash = decodeURIComponent(window.location.hash.slice(1))
+      let hash: string
+      try {
+        hash = decodeURIComponent(window.location.hash.slice(1))
+      } catch {
+        return // a malformed escape such as #100% names nothing here
+      }
       if (!hash.startsWith(prefix)) return
       const { ids, select } = latest.current
       const index = ids.indexOf(hash.slice(prefix.length))

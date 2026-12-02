@@ -16,7 +16,8 @@ const contentSecurityPolicy = [
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'self'",
-  'upgrade-insecure-requests',
+  // No upgrade-insecure-requests: Vercel already serves HTTPS with HSTS, and the directive breaks
+  // `next start` over plain http on a LAN address (how the build gets tested on a phone).
 ].join('; ')
 
 /** @type {import('next').NextConfig} */

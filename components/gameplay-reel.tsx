@@ -40,8 +40,11 @@ export function GameplayReel({ clips }: { clips: Clip[] }) {
   // A Pause from the reader holds until they press Play or pick a clip; scrolling away and back
   // doesn't override it.
   const userPaused = useRef(false)
+  // A new clip starts from a clean slate. The old <video> is detached before its pause event
+  // fires, so that event never reaches React; reset the play state here instead.
   useEffect(() => {
     userPaused.current = false
+    setPlaying(false)
   }, [clip.id])
 
   // `playing` follows the video's own play and pause events (see the <video> below), so it stays

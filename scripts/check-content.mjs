@@ -14,7 +14,8 @@ const problems = []
 const assetPattern = /^\/[^#?]*\.(jpe?g|png|webp|avif|svg|mp4|webm|zip|pdf)$/i
 function walk(value, trail) {
   if (typeof value === 'string') {
-    if (assetPattern.test(value) && !existsSync(join(root, 'public', value))) problems.push(`${trail}: missing public${value}`)
+    const path = value.replace(/[?#].*$/, '') // /images/x.jpg?v=2 is still /images/x.jpg
+    if (assetPattern.test(path) && !existsSync(join(root, 'public', path))) problems.push(`${trail}: missing public${path}`)
   } else if (Array.isArray(value)) {
     value.forEach((item, i) => walk(item, `${trail}[${i}]`))
   } else if (value && typeof value === 'object') {
@@ -47,14 +48,20 @@ for (const character of content.characters) {
   if (character.nation && !nationIds.has(character.nation)) problems.push(`${character.name}: nation "${character.nation}" does not exist`)
 }
 
-// 4. Every nav link lands on a section id declared in a component.
-const components = readdirSync(join(root, 'components'))
-  .filter((file) => file.endsWith('.tsx'))
-  .map((file) => readFileSync(join(root, 'components', file), 'utf8'))
+// 4. Every in-page nav link lands on a section id declared in a component or page.
+const sources = ['components', 'app']
+  .flatMap((dir) =>
+    readdirSync(join(root, dir))
+      .filter((file) => file.endsWith('.tsx'))
+      .map((file) => readFileSync(join(root, dir, file), 'utf8')),
+  )
   .join('\n')
+const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 for (const item of content.navItems) {
-  const id = item.href.replace(/^#/, '')
-  if (!new RegExp(`id=["']${id}["']`).test(components)) problems.push(`navItems: no section with id "${id}"`)
+  if (!item.href.startsWith('#')) continue
+  const id = item.href.slice(1)
+  // A standalone id attribute (not data-foo-id), in JSX or passed as a prop.
+  if (!new RegExp(`(?<![\\w-])id=["']${escape(id)}["']`).test(sources)) problems.push(`navItems: no section with id "${id}"`)
 }
 
 if (problems.length) {
