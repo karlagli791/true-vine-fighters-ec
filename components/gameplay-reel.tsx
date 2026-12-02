@@ -97,7 +97,9 @@ export function GameplayReel({ clips }: { clips: Clip[] }) {
   }
 
   return (
-    <div ref={wrapRef} className="overflow-hidden rounded-2xl ring-1 ring-line">
+    // On short desktop screens (a 1366x768 laptop) the width follows the height, so a clip and its
+    // caption bar, with the play button, fit on screen together. Taller screens hit the container first.
+    <div ref={wrapRef} className="overflow-hidden rounded-2xl ring-1 ring-line lg:max-w-[calc((100svh_-_12rem)*16/9)]">
       <div id="clip-panel" role="tabpanel" aria-labelledby={`clip-tab-${clip.id}`}>
         {/* The footage is left clear: the build's own HUD and title cards run to the frame's edges. */}
         <div className="relative aspect-video bg-ink-2">
