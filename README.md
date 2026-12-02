@@ -68,6 +68,7 @@ GitHub Actions runs the build and the type check on every push and pull request 
 - Tabs follow the WAI-ARIA pattern: arrow keys, Home and End.
 - The menu and lightbox are native `<dialog>` elements, and focus returns to the trigger on close.
 - Clips are muted. They play only while on screen and never on their own when the reader prefers reduced motion.
+- Phones load a 480p, 30 fps copy of each clip (about a third of the size of the 720p60 master).
 - Every image has alt text, and every control has a visible focus ring.
 
 ## Credits

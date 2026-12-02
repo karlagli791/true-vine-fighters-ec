@@ -299,7 +299,16 @@ export const themes = [
   { first: 'Fear', second: 'Love' },
 ]
 
+/**
+ * `src` is the 720p60 master. Every clip also ships a lighter 854 × 480, 30 fps copy beside it,
+ * named `<name>-480.mp4`, which phones load instead (see phoneClipSrc).
+ */
 export type Clip = { id: string; label: string; detail: string; src: string; poster: string }
+
+/** The phone-sized copy of a clip, by the naming rule above. */
+export function phoneClipSrc(src: string) {
+  return src.replace(/\.mp4$/, '-480.mp4')
+}
 
 /** Screen recordings of the game's scripted player tour (October 2026 build), muted. */
 export const gameplayClips: Clip[] = [

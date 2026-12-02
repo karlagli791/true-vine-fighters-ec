@@ -5,7 +5,7 @@ import { Pause, Play } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { useTabs } from '@/components/use-tabs'
-import type { Clip } from '@/lib/site-content'
+import { phoneClipSrc, type Clip } from '@/lib/site-content'
 
 /**
  * Captured gameplay as a reel: each muted clip plays through, the active tab fills as it goes,
@@ -110,14 +110,17 @@ export function GameplayReel({ clips }: { clips: Clip[] }) {
         <video
           key={clip.id}
           ref={videoRef}
-          src={clip.src}
           muted
           playsInline
           preload="none"
           onEnded={onEnded}
           aria-label={`${clip.label}: ${clip.detail}`}
           className="relative size-full object-cover"
-        />
+        >
+          {/* Phones take the 480p copy, about a third of the size; the first matching source wins. */}
+          <source src={phoneClipSrc(clip.src)} media="(max-width: 767px)" type="video/mp4" />
+          <source src={clip.src} type="video/mp4" />
+        </video>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-ink/90 to-transparent p-4 sm:p-6">
           <div>
             <p className="type-label text-ember">Captured from the build</p>
