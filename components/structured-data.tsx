@@ -1,6 +1,13 @@
+import { characters, gameplay, gameplayClips } from '@/lib/site-content'
 import { siteUrl } from '@/lib/site-url'
 
-/** schema.org description of the game, so search engines can read the page as a video game. */
+/** The day the clips were published on this site. */
+const CLIPS_PUBLISHED = '2026-12-01'
+
+/**
+ * schema.org description of the game, so search engines can read the page as a video game.
+ * Screenshots, fighters and clips come from the same content the page shows, so the two never drift.
+ */
 export function StructuredData() {
   const data = {
     '@context': 'https://schema.org',
@@ -13,12 +20,20 @@ export function StructuredData() {
     gamePlatform: 'PC',
     operatingSystem: 'Windows',
     applicationCategory: 'Game',
-    playMode: ['SinglePlayer', 'MultiPlayer'],
+    playMode: ['https://schema.org/SinglePlayer', 'https://schema.org/MultiPlayer'],
     numberOfPlayers: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 2 },
     image: `${siteUrl}/images/TS13_trio_title_key_art.jpg`,
-    screenshot: ['hud-warcamp', 'versus', 'hit-nine', 'temple-night', 'cold-heart-ice', 'colosseum-juggle'].map((name) => `${siteUrl}/gameplay/${name}.jpg`),
-    gameEngine: 'Unity',
-    character: ['Kaze Guren', 'Tachi', 'Tatsuya', 'Koji', 'Shinji', 'Shimatsu'].map((name) => ({ '@type': 'Person', name })),
+    screenshot: gameplay.screens.map((screen) => `${siteUrl}${screen.src}`),
+    // Only fighters playable in the current build.
+    character: characters.filter((c) => c.inBuild).map((c) => ({ '@type': 'Person', name: c.name })),
+    trailer: gameplayClips.map((clip) => ({
+      '@type': 'VideoObject',
+      name: `True Vine Fighters: ${clip.label}`,
+      description: clip.detail,
+      thumbnailUrl: `${siteUrl}${clip.poster}`,
+      contentUrl: `${siteUrl}${clip.src}`,
+      uploadDate: CLIPS_PUBLISHED,
+    })),
   }
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
 }
