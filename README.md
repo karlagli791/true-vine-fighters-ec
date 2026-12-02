@@ -36,7 +36,8 @@ Every gameplay image, clip and fighter portrait was captured from the October 20
 app/
   layout.tsx            fonts, metadata, analytics
   page.tsx              section order
-  opengraph-image.tsx   social preview, rendered at build time
+  opengraph-image.jpg   social preview (1200 × 630)
+  fonts.css             self-hosted Latin slices of the two display/body faces
   robots.ts, sitemap.ts, manifest.ts
 components/             one file per section, plus shared pieces
   site-section.tsx      section shell, filed under Root / Branch / Fruit
