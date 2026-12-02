@@ -140,20 +140,25 @@ export function VineSpine() {
             const leafSide = index % 2 === 0 ? 1 : -1
             return (
               <g key={`${node.tier}-${node.y}`}>
-                <ellipse
-                  cx={X + leafSide * 16}
-                  cy={leaf}
-                  rx="13"
-                  ry="5"
-                  transform={`rotate(${leafSide * -28} ${X + leafSide * 16} ${leaf})`}
-                  fill="var(--color-sap)"
-                  style={{
-                    opacity: grownTo >= leaf ? 0.75 : 0,
-                    transform: grownTo >= leaf ? undefined : 'scale(0.4)',
-                    transformOrigin: `${X}px ${leaf}px`,
-                    transition: 'opacity 500ms var(--ease-grow), transform 500ms var(--ease-grow)',
-                  }}
-                />
+                {/* The tilt lives on the group: a CSS transform-origin on the ellipse would also move the
+                    pivot of an SVG rotate() attribute and throw the leaf far off the vine. The ellipse
+                    itself only grows, from its own center. */}
+                <g transform={`rotate(${leafSide * -28} ${X + leafSide * 16} ${leaf})`}>
+                  <ellipse
+                    cx={X + leafSide * 16}
+                    cy={leaf}
+                    rx="13"
+                    ry="5"
+                    fill="var(--color-sap)"
+                    style={{
+                      opacity: grownTo >= leaf ? 0.75 : 0,
+                      transform: grownTo >= leaf ? 'scale(1)' : 'scale(0.4)',
+                      transformBox: 'fill-box',
+                      transformOrigin: 'center',
+                      transition: 'opacity 500ms var(--ease-grow), transform 500ms var(--ease-grow)',
+                    }}
+                  />
+                </g>
                 <circle
                   cx={X}
                   cy={node.y}

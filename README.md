@@ -82,7 +82,7 @@ GitHub Actions runs the content check, the build and the type check on every pus
 - Phones load a 480p, 30 fps copy of each clip (about a third of the size of the 720p60 master).
 - Every image has alt text, and every control has a visible focus ring.
 - In Windows High Contrast, the selected tab is framed in the system highlight color.
-- The page works without JavaScript: content is server-rendered, and the scroll reveals are pure CSS.
+- The page works without JavaScript: content is server-rendered, the scroll reveals are pure CSS, and on small screens the Menu button becomes a link to the section list in the footer.
 
 ## Quality checks
 

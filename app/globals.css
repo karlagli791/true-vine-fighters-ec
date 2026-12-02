@@ -101,6 +101,11 @@
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
   }
+  /* Hold the page still behind the open menu or lightbox; the gutter stays, so nothing shifts sideways. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
   body {
     @apply bg-ink font-sans text-bone antialiased;
     font-feature-settings: 'palt';

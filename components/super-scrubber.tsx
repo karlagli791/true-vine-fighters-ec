@@ -77,6 +77,8 @@ export function SuperScrubber() {
                 key={f.src}
                 type="button"
                 tabIndex={-1}
+                // These are pointer shortcuts for the slider above; keep focus off the hidden buttons.
+                onMouseDown={(event) => event.preventDefault()}
                 onClick={() => {
                   setPlaying(false)
                   setFrame(i)

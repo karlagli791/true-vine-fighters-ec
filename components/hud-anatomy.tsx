@@ -29,6 +29,8 @@ export function HudAnatomy() {
                 type="button"
                 tabIndex={-1}
                 aria-hidden="true"
+                // Keep focus where it was: a hidden button that takes focus would strand the arrow keys.
+                onMouseDown={(event) => event.preventDefault()}
                 onClick={() => setIndex(i)}
                 onMouseEnter={() => setIndex(i)}
                 className="group absolute -translate-x-1/2 -translate-y-1/2 p-2"

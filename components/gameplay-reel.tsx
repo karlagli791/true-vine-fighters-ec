@@ -24,22 +24,38 @@ export function GameplayReel({ clips }: { clips: Clip[] }) {
   const [visible, setVisible] = useState(false)
   const [allowAuto, setAllowAuto] = useState(false)
 
-  // A fighter's dossier, or a shared link, opens a clip with #clip-<id>.
+  // A Pause from the reader holds until they press Play or pick a clip; scrolling away and back
+  // doesn't override it.
+  const userPaused = useRef(false)
+
+  // A fighter's dossier, or a shared link, opens a clip with #clip-<id>. Asking for a clip counts
+  // as picking it, so a clip the reader had paused plays again.
   const clipIds = useMemo(() => clips.map((c) => c.id), [clips])
-  useHashSelect('clip-', clipIds, setIndex, wrapRef)
+  useHashSelect(
+    'clip-',
+    clipIds,
+    (i) => {
+      userPaused.current = false
+      if (i !== index) setIndex(i)
+      else if (allowAuto) videoRef.current?.play().catch(() => {})
+    },
+    wrapRef,
+  )
 
   useEffect(() => {
     setAllowAuto(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
     const el = wrapRef.current
     if (!el) return
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.35 })
+    // isIntersecting turns true at the first visible pixel (the observer reports that change too), so
+    // test the ratio: the reel counts as on screen once about a third of it shows.
+    const observer = new IntersectionObserver(
+      ([entry]) => setVisible(entry.isIntersecting && entry.intersectionRatio >= 0.35),
+      { threshold: [0, 0.35] },
+    )
     observer.observe(el)
     return () => observer.disconnect()
   }, [])
 
-  // A Pause from the reader holds until they press Play or pick a clip; scrolling away and back
-  // doesn't override it.
-  const userPaused = useRef(false)
   // A new clip starts from a clean slate. The old <video> is detached before its pause event
   // fires, so that event never reaches React; reset the play state here instead.
   useEffect(() => {

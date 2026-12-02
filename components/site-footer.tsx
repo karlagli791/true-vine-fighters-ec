@@ -40,7 +40,7 @@ export function SiteFooter() {
             <Image src="/images/B11_brand_mark_tree_vine.jpg" alt="" width={32} height={32} className="size-8 rounded-full" />
             True Vine Fighters
           </a>
-          <nav aria-label="Footer">
+          <nav id="site-links" aria-label="Footer">
             <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-mist">
               {navItems.map((item) => (
                 <li key={item.href}>

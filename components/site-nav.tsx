@@ -112,10 +112,21 @@ export function SiteNav() {
           type="button"
           onClick={() => menuRef.current?.showModal()}
           aria-haspopup="dialog"
-          className="type-label ml-auto rounded-full border border-line-strong px-4 py-2.5 text-bone xl:hidden"
+          className="js-menu type-label ml-auto rounded-full border border-line-strong px-4 py-2.5 text-bone xl:hidden"
         >
           Menu
         </button>
+        {/* Without JavaScript the menu dialog can't open, so a link takes the button's place and jumps
+            to the list of sections in the footer. */}
+        <noscript>
+          <style>{'.js-menu{display:none!important}header nav noscript{margin-left:auto}'}</style>
+          <a
+            href="#site-links"
+            className="type-label inline-block rounded-full border border-line-strong px-4 py-2.5 text-bone xl:hidden"
+          >
+            Menu
+          </a>
+        </noscript>
       </nav>
 
       <dialog
