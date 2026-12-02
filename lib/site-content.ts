@@ -91,6 +91,9 @@ export const worldContent = {
       palette: 'Courage and unity: gold and green',
       colors: ['#c9a227', '#7a9a3a', '#2e7d4f'],
       accent: 'linear-gradient(135deg, #c9a227 0%, #2e7d4f 100%)',
+      image: '/images/S12_fawzi_village.jpg',
+      imageAlt:
+        'A Fawzi village, home of Leao’s Unity people: thatched huts and hide tents around a lion-banner chief’s tent under a stormy sky.',
     },
     {
       id: 'reigal',
@@ -100,6 +103,9 @@ export const worldContent = {
       palette: 'Vibrant and hot: yellow to rust',
       colors: ['#e6bf2c', '#c27a22', '#8a3b16'],
       accent: 'linear-gradient(135deg, #e6bf2c 0%, #8a3b16 100%)',
+      image: '/gameplay/sun-colosseum-stands.jpg',
+      imageAlt:
+        'The Sun Colosseum, the arena of Reigal’s nation, captured from the build: Shinji powers up before packed stands, with a fortress city on the cliffs behind.',
     },
   ] as Nation[],
 }
