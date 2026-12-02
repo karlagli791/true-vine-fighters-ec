@@ -28,9 +28,10 @@ export function DevLogSection() {
           ))}
         </ol>
 
-        <aside aria-labelledby="tour-stats-title" className="panel h-fit p-7 lg:sticky lg:top-28">
+        {/* A plain container: an <aside> inside a section would be a misplaced complementary landmark. */}
+        <div className="panel h-fit p-7 lg:sticky lg:top-28">
           <p className="type-label text-mist">Quality check</p>
-          <h3 id="tour-stats-title" className="type-h3 mt-3 text-white">
+          <h3 className="type-h3 mt-3 text-white">
             {tourStats.heading}
           </h3>
           <p className="mt-3 leading-relaxed text-mist">{tourStats.detail}</p>
@@ -42,7 +43,7 @@ export function DevLogSection() {
               </div>
             ))}
           </dl>
-        </aside>
+        </div>
       </div>
     </SiteSection>
   )
