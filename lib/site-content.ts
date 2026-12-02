@@ -64,8 +64,8 @@ export const worldContent = {
       subtitle: 'Greed / Prosperity',
       calling: 'To steward abundance, trade and creativity.',
       now: 'Driven by greed and extraction.',
-      palette: 'Dark and gritty: purple to black-green',
-      colors: ['#6b2fa6', '#2a1840', '#0d1f17'],
+      palette: 'Dark and gritty: purple, gold, black and dark green',
+      colors: ['#6b2fa6', '#c9a227', '#2a1840', '#0d1f17'],
       accent: 'linear-gradient(135deg, #6b2fa6 0%, #0d1f17 100%)',
     },
     {
@@ -73,8 +73,8 @@ export const worldContent = {
       name: 'The Faith nation',
       subtitle: 'Tree of Faith',
       calling: 'Keepers of doctrine.',
-      now: 'Home of the Faith crest, the Royal Guard and the Eternity Gate. White stone built around living trees.',
-      palette: 'Pale and dry',
+      now: 'Home of the Faith crest and the Royal Guard. White stone built around living trees.',
+      palette: 'Imperial white, blue and gold outside; pale and dry within',
       colors: ['#f3eee2', '#d8cfb8', '#a89f88'],
       accent: 'linear-gradient(135deg, #f3eee2 0%, #a89f88 100%)',
       image: '/images/F1_faith_imperial_avenue_day.jpg',
@@ -194,7 +194,7 @@ export const characters: Character[] = [
     name: 'Tatsuya',
     role: 'Admiral',
     description:
-      'Admiral of the Faith forces in an earlier war, an ice wielder known by his frozen cape.',
+      'Admiral of the allied army in an earlier war, an ice wielder known by his frozen cape.',
     element: 'Ice',
     elementKey: 'ice',
     inBuild: true,
@@ -288,7 +288,7 @@ export const gameplayClips: Clip[] = [
   {
     id: 'last-stand',
     label: 'Last Stand',
-    detail: 'The finishing cinematic that closes the round at Temple Garden.',
+    detail: 'Once a match, a lone fighter facing a full team makes a Last Stand: gauges refill and power rises.',
     src: '/gameplay/clips/last-stand.mp4',
     poster: '/gameplay/clips/last-stand.jpg',
   },
@@ -302,7 +302,7 @@ export const gameplayClips: Clip[] = [
   {
     id: 'sakura-storm',
     label: 'Sakura Storm',
-    detail: 'Tachi’s super: the title card, the cinematic and the lightning that follows.',
+    detail: 'Tachi’s special: the title card, the cinematic and the storm that powers her moves.',
     src: '/gameplay/clips/sakura-storm.mp4',
     poster: '/gameplay/clips/sakura-storm.jpg',
   },
@@ -317,7 +317,7 @@ export const gameplay = {
   hud: {
     image: '/gameplay/hud-warcamp.jpg',
     alt: 'In-game screenshot, War Camp at night, round 1: Tachi faces Tatsuya with the full battle HUD on screen.',
-    caption: 'Tachi vs Tatsuya, War Camp at night. Select a marker to read the HUD.',
+    caption: 'Tachi vs Tatsuya at War Camp, the Raikoku royal training yard, at night. Select a marker to read the HUD.',
     spots: [
       { id: 'health', x: 22, y: 8, label: 'Health', detail: 'Each fighter’s health bar, with the portrait, name and element sign beside it.' },
       { id: 'round', x: 50, y: 10, label: 'Round', detail: 'The round marker and timer at the centre of the screen.' },
