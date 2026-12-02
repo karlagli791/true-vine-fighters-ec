@@ -61,7 +61,7 @@ export function GameplayReel({ clips }: { clips: Clip[] }) {
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           aria-label={`${clip.label}: ${clip.detail}`}
           className="size-full object-cover"
         />

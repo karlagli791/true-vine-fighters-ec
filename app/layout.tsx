@@ -9,6 +9,9 @@ const displayFont = Dela_Gothic_One({
   subsets: ['latin'],
   variable: '--font-dela-gothic',
   display: 'swap',
+  // Japanese families ship as ~120 unicode-range slices per weight. Preloading would fetch every one;
+  // left to the browser, it downloads only the slices the page's text uses.
+  preload: false,
 })
 
 const bodyFont = Zen_Kaku_Gothic_New({
@@ -16,6 +19,7 @@ const bodyFont = Zen_Kaku_Gothic_New({
   subsets: ['latin'],
   variable: '--font-zen-kaku',
   display: 'swap',
+  preload: false,
 })
 
 const monoFont = IBM_Plex_Mono({

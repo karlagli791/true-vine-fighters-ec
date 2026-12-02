@@ -82,7 +82,7 @@ export function RootSwitch() {
                 key={value}
                 className={cn(
                   'relative cursor-pointer rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold',
-                  root === value ? (value === 'true' ? 'bg-ember text-white' : 'bg-blight text-white') : 'text-mist hover:text-white',
+                  root === value ? (value === 'true' ? 'bg-ember text-ink' : 'bg-blight text-white') : 'text-mist hover:text-white',
                 )}
               >
                 <input type="radio" name={name} value={value} checked={root === value} onChange={() => setRoot(value)} className="sr-only" />

@@ -27,7 +27,7 @@ export function HudAnatomy() {
                 onMouseEnter={() => setActiveId(spot.id)}
                 onFocus={() => setActiveId(spot.id)}
                 aria-pressed={isActive}
-                aria-label={`${spot.label}: ${spot.detail}`}
+                aria-label={`${index + 1}. ${spot.label}: ${spot.detail}`}
                 className="group absolute -translate-x-1/2 -translate-y-1/2 p-2"
                 style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
               >
