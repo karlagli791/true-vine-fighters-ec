@@ -7,7 +7,9 @@ export function HeroSection() {
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden"
+      // pt-24 keeps the title clear of the fixed header on short screens (a phone held sideways);
+      // on taller ones the bottom-anchored content never reaches it.
+      className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden pt-24"
     >
       {/* Key art, shown whole like a title screen. Faces sit in the top half; the title takes the stone floor. */}
       <div className="absolute inset-0 -z-10">
