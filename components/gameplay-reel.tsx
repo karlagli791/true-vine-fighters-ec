@@ -104,46 +104,49 @@ export function GameplayReel({ clips }: { clips: Clip[] }) {
 
   return (
     <div ref={wrapRef} className="overflow-hidden rounded-2xl ring-1 ring-line">
-      <div id="clip-panel" role="tabpanel" aria-labelledby={`clip-tab-${clip.id}`} className="relative aspect-video bg-ink-2">
-        {/* The poster is a lazy, optimized image under the video (a poster attribute loads at full size on page load). */}
-        <Image key={`poster-${clip.id}`} src={clip.poster} alt="" fill sizes="(min-width: 1152px) 1152px, 100vw" className="object-cover" />
-        {/* Once the reel is on screen, fetch the next clip's poster so the hand-off never shows an empty frame. */}
-        {visible && (
-          <Image
-            key={`next-poster-${clips[(index + 1) % clips.length].id}`}
-            src={clips[(index + 1) % clips.length].poster}
-            alt=""
-            fill
-            sizes="(min-width: 1152px) 1152px, 100vw"
-            loading="eager"
-            className="invisible"
-          />
-        )}
-        <video
-          key={clip.id}
-          ref={videoRef}
-          muted
-          playsInline
-          preload="none"
-          onEnded={onEnded}
-          aria-label={`${clip.label}: ${clip.detail}`}
-          className="relative size-full object-cover"
-        >
-          {/* Phones take the 480p copy, about a third of the size; the first matching source wins. */}
-          <source src={phoneClipSrc(clip.src)} media="(max-width: 767px)" type="video/mp4" />
-          <source src={clip.src} type="video/mp4" />
-        </video>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-ink/90 to-transparent p-4 sm:p-6">
-          <div>
+      <div id="clip-panel" role="tabpanel" aria-labelledby={`clip-tab-${clip.id}`}>
+        {/* The footage is left clear: the build's own HUD and title cards run to the frame's edges. */}
+        <div className="relative aspect-video bg-ink-2">
+          {/* The poster is a lazy, optimized image under the video (a poster attribute loads at full size on page load). */}
+          <Image key={`poster-${clip.id}`} src={clip.poster} alt="" fill sizes="(min-width: 1152px) 1152px, 100vw" className="object-cover" />
+          {/* Once the reel is on screen, fetch the next clip's poster so the hand-off never shows an empty frame. */}
+          {visible && (
+            <Image
+              key={`next-poster-${clips[(index + 1) % clips.length].id}`}
+              src={clips[(index + 1) % clips.length].poster}
+              alt=""
+              fill
+              sizes="(min-width: 1152px) 1152px, 100vw"
+              loading="eager"
+              className="invisible"
+            />
+          )}
+          <video
+            key={clip.id}
+            ref={videoRef}
+            muted
+            playsInline
+            preload="none"
+            onEnded={onEnded}
+            aria-label={`${clip.label}: ${clip.detail}`}
+            className="relative size-full object-cover"
+          >
+            {/* Phones take the 480p copy, about a third of the size; the first matching source wins. */}
+            <source src={phoneClipSrc(clip.src)} media="(max-width: 767px)" type="video/mp4" />
+            <source src={clip.src} type="video/mp4" />
+          </video>
+        </div>
+        <div className="flex items-center justify-between gap-4 border-t border-line bg-ink-2 px-4 py-4 sm:px-6 sm:py-5">
+          <div className="min-w-0">
             <p className="type-label text-ember">Captured from the build</p>
-            <p className="mt-2 font-display text-xl text-white sm:text-2xl">{clip.label}</p>
-            <p className="mt-1 hidden max-w-lg text-sm text-bone sm:block">{clip.detail}</p>
+            <p className="mt-1.5 font-display text-xl text-white sm:text-2xl">{clip.label}</p>
+            <p className="mt-1 text-sm leading-relaxed text-mist">{clip.detail}</p>
           </div>
           <button
             type="button"
             onClick={toggle}
             aria-label={playing ? 'Pause clip' : 'Play clip'}
-            className="pointer-events-auto flex size-12 shrink-0 items-center justify-center rounded-full bg-bone text-ink transition-transform duration-200 hover:scale-105"
+            className="flex size-12 shrink-0 items-center justify-center rounded-full bg-bone text-ink transition-transform duration-200 hover:scale-105"
           >
             {playing ? <Pause className="size-5" /> : <Play className="size-5 translate-x-px" />}
           </button>
