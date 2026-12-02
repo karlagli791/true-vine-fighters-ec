@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { Pause, Play } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
+import { CopyButton } from '@/components/copy-button'
 import { useTabs } from '@/components/use-tabs'
 import { phoneClipSrc, type Clip } from '@/lib/site-content'
 
@@ -142,14 +143,23 @@ export function GameplayReel({ clips }: { clips: Clip[] }) {
             <p className="mt-1.5 font-display text-xl text-white sm:text-2xl">{clip.label}</p>
             <p className="mt-1 text-sm leading-relaxed text-mist">{clip.detail}</p>
           </div>
-          <button
-            type="button"
-            onClick={toggle}
-            aria-label={playing ? 'Pause clip' : 'Play clip'}
-            className="flex size-12 shrink-0 items-center justify-center rounded-full bg-bone text-ink transition-transform duration-200 hover:scale-105"
-          >
-            {playing ? <Pause className="size-5" /> : <Play className="size-5 translate-x-px" />}
-          </button>
+          <div className="flex shrink-0 items-center gap-2">
+            {/* A #clip-<id> link opens the reel on this clip, so it can be shared. */}
+            <CopyButton
+              compact
+              text={() => `${window.location.origin}${window.location.pathname}#clip-${clip.id}`}
+              label="Copy link to this clip"
+              doneLabel="Link to this clip copied"
+            />
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label={playing ? 'Pause clip' : 'Play clip'}
+              className="flex size-12 shrink-0 items-center justify-center rounded-full bg-bone text-ink transition-transform duration-200 hover:scale-105"
+            >
+              {playing ? <Pause className="size-5" /> : <Play className="size-5 translate-x-px" />}
+            </button>
+          </div>
         </div>
       </div>
       <div role="tablist" aria-label="Gameplay clips" className="grid grid-cols-2 gap-px border-t border-line bg-line sm:grid-cols-4">

@@ -1,10 +1,20 @@
 'use client'
 
-import { Check, Copy } from 'lucide-react'
+import { Check, Copy, Link2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { cn } from '@/lib/utils'
+
+type CopyButtonProps = {
+  /** The text to copy, or a function that builds it at click time (for example from the current URL). */
+  text: string | (() => string)
+  label: string
+  doneLabel: string
+  /** Icon-only round button; the label stays available to screen readers and as a tooltip. */
+  compact?: boolean
+}
 
 /** Copies a block of plain text, then confirms in place for a moment (announced to screen readers). */
-export function CopyButton({ text, label, doneLabel }: { text: string; label: string; doneLabel: string }) {
+export function CopyButton({ text, label, doneLabel, compact = false }: CopyButtonProps) {
   const [state, setState] = useState<'idle' | 'done' | 'failed'>('idle')
 
   useEffect(() => {
@@ -15,21 +25,30 @@ export function CopyButton({ text, label, doneLabel }: { text: string; label: st
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(text)
+      await navigator.clipboard.writeText(typeof text === 'function' ? text() : text)
       setState('done')
     } catch {
       setState('failed')
     }
   }
 
+  const message = state === 'done' ? doneLabel : state === 'failed' ? 'Copy failed. Select the text instead.' : label
+  const Icon = state === 'done' ? Check : compact ? Link2 : Copy
+
   return (
     <button
       type="button"
       onClick={copy}
-      className="inline-flex items-center gap-2 self-start rounded-full border border-line-strong px-4 py-2 text-sm text-bone transition-colors duration-200 hover:border-sap hover:text-sap"
+      title={compact ? label : undefined}
+      className={cn(
+        'inline-flex shrink-0 items-center gap-2 rounded-full border border-line-strong text-bone transition-colors duration-200 hover:border-sap hover:text-sap',
+        compact ? 'size-12 justify-center' : 'self-start px-4 py-2 text-sm',
+      )}
     >
-      {state === 'done' ? <Check aria-hidden="true" className="size-4 text-sap" /> : <Copy aria-hidden="true" className="size-4" />}
-      <span aria-live="polite">{state === 'done' ? doneLabel : state === 'failed' ? 'Copy failed. Select the text instead.' : label}</span>
+      <Icon aria-hidden="true" className={cn('size-4', state === 'done' && 'text-sap')} />
+      <span aria-live="polite" className={cn(compact && 'sr-only')}>
+        {message}
+      </span>
     </button>
   )
 }
