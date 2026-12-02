@@ -70,7 +70,7 @@ export function SiteNav() {
           <span>True Vine Fighters</span>
         </a>
 
-        <ul className="ml-auto hidden items-center gap-1 lg:flex">
+        <ul className="ml-auto hidden items-center gap-1 xl:flex">
           {navItems.map((item) => {
             const isActive = active === item.href
             return (
@@ -79,7 +79,7 @@ export function SiteNav() {
                   href={item.href}
                   aria-current={isActive ? 'location' : undefined}
                   className={cn(
-                    'relative block rounded-md px-3 py-2 text-sm transition-colors duration-200',
+                    'relative block whitespace-nowrap rounded-md px-3 py-2 text-sm transition-colors duration-200',
                     isActive ? 'text-sap' : 'text-mist hover:text-white',
                   )}
                 >
@@ -101,7 +101,7 @@ export function SiteNav() {
           type="button"
           onClick={() => menuRef.current?.showModal()}
           aria-haspopup="dialog"
-          className="type-label ml-auto rounded-full border border-line-strong px-4 py-2.5 text-bone lg:hidden"
+          className="type-label ml-auto rounded-full border border-line-strong px-4 py-2.5 text-bone xl:hidden"
         >
           Menu
         </button>
@@ -110,7 +110,7 @@ export function SiteNav() {
       <dialog
         ref={menuRef}
         aria-label="Page sections"
-        className="m-0 h-[100dvh] max-h-none w-full max-w-none bg-ink p-0 text-bone backdrop:bg-ink/80 lg:hidden"
+        className="m-0 h-[100dvh] max-h-none w-full max-w-none bg-ink p-0 text-bone backdrop:bg-ink/80 xl:hidden"
         onClick={(event) => {
           if ((event.target as HTMLElement).closest('a')) menuRef.current?.close()
         }}

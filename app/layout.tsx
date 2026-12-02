@@ -1,26 +1,14 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Dela_Gothic_One, IBM_Plex_Mono, Zen_Kaku_Gothic_New } from 'next/font/google'
+import { IBM_Plex_Mono } from 'next/font/google'
+import { preload } from 'react-dom'
 import { siteUrl } from '@/lib/site-url'
+import './fonts.css'
 import './globals.css'
 
-const displayFont = Dela_Gothic_One({
-  weight: '400',
-  subsets: ['latin'],
-  variable: '--font-dela-gothic',
-  display: 'swap',
-  // Japanese families ship as ~120 unicode-range slices per weight. Preloading would fetch every one;
-  // left to the browser, it downloads only the slices the page's text uses.
-  preload: false,
-})
-
-const bodyFont = Zen_Kaku_Gothic_New({
-  weight: ['400', '500', '700'],
-  subsets: ['latin'],
-  variable: '--font-zen-kaku',
-  display: 'swap',
-  preload: false,
-})
+// Dela Gothic One and Zen Kaku Gothic New are Japanese families. Through next/font they ship
+// ~120 unicode-range slices per weight and a 270 KB @font-face table; the site only sets Latin
+// text, so fonts.css self-hosts just the Latin and Latin Extended slices.
 
 const monoFont = IBM_Plex_Mono({
   weight: ['400', '500'],
@@ -64,11 +52,11 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  // The hero title (the LCP element) and body copy use these two files first.
+  preload('/fonts/dela-gothic-one-400-01.woff2', { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' })
+  preload('/fonts/zen-kaku-gothic-new-400-01.woff2', { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' })
   return (
-    <html
-      lang="en"
-      className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable}`}
-    >
+    <html lang="en" className={monoFont.variable}>
       <body>
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

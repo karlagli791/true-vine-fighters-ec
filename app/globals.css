@@ -69,6 +69,9 @@
 /* shadcn semantic tokens, mapped onto the palette above. */
 :root {
   color-scheme: dark;
+  /* Self-hosted in app/fonts.css; the fallbacks are Arial tuned to each face's metrics. */
+  --font-dela-gothic: 'Dela Gothic One', 'Dela Gothic One Fallback', sans-serif;
+  --font-zen-kaku: 'Zen Kaku Gothic New', 'Zen Kaku Gothic New Fallback', sans-serif;
   --background: #0a0d0b;
   --foreground: #ece7da;
   --card: #101511;
