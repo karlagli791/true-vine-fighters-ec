@@ -252,6 +252,7 @@ export const characters: Character[] = [
     elementKey: 'blade',
     inBuild: true,
     portrait: '/characters/shimatsu.jpg',
+    clip: 'round-start',
     epithet: 'The Quiet Blade',
     tags: ['Sacrifice', 'Mark', 'Assassin swordsman'],
     tint: '#3a4148',
