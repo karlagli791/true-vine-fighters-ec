@@ -8,14 +8,16 @@ import { useTabs } from '@/components/use-tabs'
 import type { Clip } from '@/lib/site-content'
 
 /**
- * Captured gameplay, one clip at a time. Clips are muted loops; they start on their own
- * only when the reader has not asked for reduced motion, and only while the reel is on screen.
+ * Captured gameplay as a reel: each muted clip plays through, the active tab fills as it goes,
+ * then the next clip starts. Clips start on their own only when the reader has not asked for
+ * reduced motion, and only while the reel is on screen.
  */
 export function GameplayReel({ clips }: { clips: Clip[] }) {
   const { index, setIndex, tabProps } = useTabs(clips.length, 'horizontal')
   const clip = clips[index]
   const videoRef = useRef<HTMLVideoElement>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
+  const fillRef = useRef<HTMLSpanElement>(null)
   const [playing, setPlaying] = useState(false)
   const [visible, setVisible] = useState(false)
   const [allowAuto, setAllowAuto] = useState(false)
@@ -57,6 +59,38 @@ export function GameplayReel({ clips }: { clips: Clip[] }) {
     }
   }, [visible, allowAuto, clip.id])
 
+  // The active tab's bar tracks playback. Written straight to the DOM each frame, not through state.
+  useEffect(() => {
+    const video = videoRef.current
+    const fill = fillRef.current
+    if (!video || !fill) return
+    const draw = () => {
+      const progress = video.duration ? video.currentTime / video.duration : 0
+      fill.style.transform = `scaleX(${progress})`
+    }
+    draw()
+    if (!playing) return
+    let frame = requestAnimationFrame(function tick() {
+      draw()
+      frame = requestAnimationFrame(tick)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [playing, clip.id])
+
+  function onEnded() {
+    const video = videoRef.current
+    // Someone working the tabs or the play button keeps their clip; it simply starts over.
+    // Reduced motion also loops in place rather than switching clips unasked.
+    if (!allowAuto || wrapRef.current?.contains(document.activeElement)) {
+      if (video) {
+        video.currentTime = 0
+        video.play().catch(() => setPlaying(false))
+      }
+      return
+    }
+    setIndex((i) => (i + 1) % clips.length)
+  }
+
   function toggle() {
     const video = videoRef.current
     if (!video) return
@@ -78,9 +112,9 @@ export function GameplayReel({ clips }: { clips: Clip[] }) {
           ref={videoRef}
           src={clip.src}
           muted
-          loop
           playsInline
           preload="none"
+          onEnded={onEnded}
           aria-label={`${clip.label}: ${clip.detail}`}
           className="relative size-full object-cover"
         />
@@ -114,7 +148,11 @@ export function GameplayReel({ clips }: { clips: Clip[] }) {
           >
             <span className="font-mono text-xs text-gold">{String(i + 1).padStart(2, '0')}</span>
             <span className="mt-1 block text-sm font-medium">{c.label}</span>
-            {i === index && <span aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 bg-ember" />}
+            {i === index && (
+              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-ember/30">
+                <span ref={fillRef} className="block size-full origin-left scale-x-0 bg-ember" />
+              </span>
+            )}
           </button>
         ))}
       </div>
