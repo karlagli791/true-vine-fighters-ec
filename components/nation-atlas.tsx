@@ -35,7 +35,7 @@ export function NationAtlas() {
             >
               <span
                 aria-hidden="true"
-                className={cn('size-3 shrink-0 rounded-full transition-transform duration-300', i === index && 'scale-125')}
+                className={cn('size-3 shrink-0 rounded-full transition-transform duration-300 forced-color-adjust-none', i === index && 'scale-125')}
                 style={{ background: item.accent }}
               />
               <span className="min-w-0 flex-1">
@@ -101,7 +101,7 @@ export function NationAtlas() {
               <p className="type-label text-mist">Palette</p>
               <ul className="mt-4 flex gap-2" aria-label={`${nation.name} palette`}>
                 {nation.colors.map((color) => (
-                  <li key={color} className="h-14 flex-1 rounded-lg ring-1 ring-line" style={{ background: color }}>
+                  <li key={color} className="h-14 flex-1 rounded-lg ring-1 ring-line forced-color-adjust-none" style={{ background: color }}>
                     <span className="sr-only">{color}</span>
                   </li>
                 ))}

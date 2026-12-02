@@ -145,7 +145,7 @@ export function CharacterRoster() {
                 <ul aria-label={`${character.name} palette`} className="mt-3 flex flex-wrap gap-3">
                   {character.swatches.map((swatch) => (
                     <li key={swatch.name} className="flex items-center gap-2 text-sm text-mist">
-                      <span className="size-5 rounded-full ring-1 ring-line-strong" style={{ background: swatch.hex }} />
+                      <span className="size-5 rounded-full ring-1 ring-line-strong forced-color-adjust-none" style={{ background: swatch.hex }} />
                       {swatch.name}
                     </li>
                   ))}
