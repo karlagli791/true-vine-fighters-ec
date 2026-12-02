@@ -4,6 +4,8 @@ The public site for **True Vine Fighters**, a 3D anime arena fighter in developm
 
 **Live:** https://true-vine-fighters.vercel.app
 
+[![CI](https://github.com/karlagli791/true-vine-fighters-ec/actions/workflows/ci.yml/badge.svg)](https://github.com/karlagli791/true-vine-fighters-ec/actions/workflows/ci.yml)
+
 ![True Vine Fighters key art](public/images/TS13_trio_title_key_art.jpg)
 
 ## What's on the page
@@ -55,8 +57,11 @@ All copy lives in `lib/site-content.ts`, so text changes never touch the compone
 ```bash
 pnpm install
 pnpm dev      # http://localhost:3000
-pnpm build    # production build
+pnpm build    # production build (type-checks as part of the build)
+pnpm typecheck
 ```
+
+GitHub Actions runs the build and the type check on every push and pull request (`.github/workflows/ci.yml`).
 
 ## Accessibility
 
