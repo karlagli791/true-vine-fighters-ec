@@ -232,11 +232,25 @@ export const powerSystem = {
       detail: 'The techniques that grow from the branch.',
     },
   ],
-  points: [
-    'The same branch looks different depending on the root. True-vine fire is precise, protective and cleansing; false-vine fire is explosive and devouring.',
-    'Powers evolve with the heart: healing water can harden into ice as its user’s heart grows cold.',
-    'Heirlooms are bloodline-locked covenant artifacts that awaken only for their family, and only when the bearer’s heart and calling align.',
-    'Forbidden extraction technology tears power out of heirlooms, while the Withering spreads: the nations still show leaves but bear no fruit.',
+  sameBranch: {
+    heading: 'Same branch, different root',
+    trueFire: { label: 'True-vine fire', words: ['Precise', 'Protective', 'Cleansing'] },
+    falseFire: { label: 'False-vine fire', words: ['Explosive', 'Devouring'] },
+  },
+  evolves: 'Powers evolve with the heart: healing water can harden into ice as its user’s heart grows cold.',
+  notes: [
+    {
+      title: 'Heirlooms',
+      text: 'Bloodline-locked covenant artifacts that awaken only for their family, and only when the bearer’s heart and calling align.',
+    },
+    {
+      title: 'Extraction',
+      text: 'Forbidden technology that tears power out of heirlooms.',
+    },
+    {
+      title: 'The Withering',
+      text: 'As it spreads, the nations still show leaves but bear no fruit.',
+    },
   ],
 }
 
@@ -246,56 +260,141 @@ export const themes = [
   { first: 'Fear', second: 'Love' },
 ]
 
+export type Clip = { id: string; label: string; detail: string; src: string; poster: string }
+
+/** Screen recordings of the game's scripted player tour (October 2026 build), muted. */
+export const gameplayClips: Clip[] = [
+  {
+    id: 'round-start',
+    label: 'Round start',
+    detail: 'Kaze Guren vs Shimatsu: the versus screen, then the call to fight at Temple Garden.',
+    src: '/gameplay/clips/round-start.mp4',
+    poster: '/gameplay/clips/round-start.jpg',
+  },
+  {
+    id: 'fire-string',
+    label: 'Fire string',
+    detail: 'Kaze Guren chains strikes and pillars of fire into a combo.',
+    src: '/gameplay/clips/fire-string.mp4',
+    poster: '/gameplay/clips/fire-string.jpg',
+  },
+  {
+    id: 'guren-super',
+    label: 'Kaze Guren’s super',
+    detail: 'The full super cinematic, from the cut-in to the blaze and back to the arena.',
+    src: '/gameplay/clips/guren-super.mp4',
+    poster: '/gameplay/clips/guren-super.jpg',
+  },
+  {
+    id: 'last-stand',
+    label: 'Last Stand',
+    detail: 'The finishing cinematic that closes the round at Temple Garden.',
+    src: '/gameplay/clips/last-stand.mp4',
+    poster: '/gameplay/clips/last-stand.jpg',
+  },
+  {
+    id: 'warcamp-combo',
+    label: 'War Camp combo',
+    detail: 'Tachi vs Tatsuya, round 3: a lightning string past 13 hits in the rain.',
+    src: '/gameplay/clips/warcamp-combo.mp4',
+    poster: '/gameplay/clips/warcamp-combo.jpg',
+  },
+  {
+    id: 'sakura-storm',
+    label: 'Sakura Storm',
+    detail: 'Tachi’s super: the title card, the cinematic and the lightning that follows.',
+    src: '/gameplay/clips/sakura-storm.mp4',
+    poster: '/gameplay/clips/sakura-storm.jpg',
+  },
+]
+
+export type HudSpot ={ id: string; x: number; y: number; label: string; detail: string }
+export type CommandGroup = { id: string; label: string; image: string; imageAlt: string; items: { title: string; detail: string }[] }
+
 export const gameplay = {
   intro:
-    'A 3D anime arena fighter with a behind-the-back camera and teams of three: one main fighter plus two assists you can switch to.',
-  features: [
+    'A 3D anime arena fighter with a behind-the-back camera and teams of three: one main fighter plus two assists you can switch to. Every image in this section is captured from the October 2026 build.',
+  hud: {
+    image: '/gameplay/hud-warcamp.jpg',
+    alt: 'In-game screenshot, War Camp at night, round 1: Tachi faces Tatsuya with the full battle HUD on screen.',
+    caption: 'Tachi vs Tatsuya, War Camp at night. Select a marker to read the HUD.',
+    spots: [
+      { id: 'health', x: 22, y: 8, label: 'Health', detail: 'Each fighter’s health bar, with the portrait, name and element sign beside it.' },
+      { id: 'round', x: 50, y: 10, label: 'Round', detail: 'The round marker and timer at the centre of the screen.' },
+      { id: 'gauges', x: 33, y: 19, label: 'Gauges', detail: 'Stun, dodge, heavy and guard. Stamina is spent only on dodges; guarding has its own gauge.' },
+      { id: 'team', x: 4, y: 21, label: 'Team', detail: 'Your two assists, with the bond and substitution meters. Teams are one main fighter plus two assists.' },
+      { id: 'follow-up', x: 15, y: 24, label: 'Y follow-up', detail: 'Every fighter has one extra Y follow-up. Tachi’s is Storm Palm.' },
+      { id: 'kit', x: 11, y: 82, label: 'Ability kit', detail: 'Five abilities: three skills, one special and one ultimate. The 12 is a live cooldown on the heavy skill.' },
+      { id: 'ex', x: 31, y: 95, label: 'EX and assist', detail: 'The EX meter holds three bars that power amplified moves, next to the assist gauge.' },
+    ] as HudSpot[],
+  },
+  superSequence: {
+    title: 'A super, frame by frame',
+    caption: 'Kaze Guren’s super at the Temple Garden. Each frame is a capture from the build.',
+    frames: [
+      { src: '/gameplay/super-guren-0.jpg', alt: 'Kaze Guren grips his blade inside a ring of fire as a brush-stroke glyph appears behind him.' },
+      { src: '/gameplay/super-guren-1.jpg', alt: 'Ink-style impact frame in black, white and halftone as the strike lands.' },
+      { src: '/gameplay/super-guren-2.jpg', alt: 'A pale line-art frame with speed lines as both fighters are thrown across the arena.' },
+      { src: '/gameplay/super-guren-3.jpg', alt: 'White silhouettes against black with radiating speed lines at the moment of impact.' },
+      { src: '/gameplay/super-guren-4.jpg', alt: 'A pillar of fire erupts across a burning plain while Kaze Guren raises his fist.' },
+      { src: '/gameplay/super-guren-5.jpg', alt: 'Kaze Guren drives a flaming kick through his opponent under a starfield.' },
+    ],
+  },
+  commandGroups: [
     {
-      title: '7-hit main string',
-      description:
-        'Branching attacks at any point: launcher, slam, area attack and finisher.',
+      id: 'offense',
+      label: 'Offense',
+      image: '/gameplay/combo-warcamp.jpg',
+      imageAlt: 'Tachi lands a lightning slash on Tatsuya at War Camp as the hit counter climbs.',
+      items: [
+        { title: '7-hit main string', detail: 'Branching attacks at any point: launcher, slam, area attack and finisher.' },
+        { title: '5-ability kit', detail: 'Each fighter has 3 skills, 1 special and 1 ultimate.' },
+        { title: 'EX meter', detail: '3 bars that power amplified moves.' },
+        { title: 'BRANCH and FRUIT', detail: 'Skill tiers named after the vine.' },
+      ],
     },
     {
-      title: '5-ability kit',
-      description: 'Each fighter has 3 skills, 1 special and 1 ultimate.',
+      id: 'defense',
+      label: 'Defense',
+      image: '/gameplay/first-attack.jpg',
+      imageAlt: 'Kaze Guren and Shimatsu clash in the Temple Garden inside a ring of fire, with a First Attack callout.',
+      items: [
+        { title: 'Dodges and guarding', detail: 'Perfect-dodge timing and a separate guard gauge.' },
+        { title: 'Throws and guard counters', detail: 'Added in Combat v2.1.' },
+        { title: 'Guard Break', detail: 'Break through an opponent’s guard.' },
+      ],
     },
     {
-      title: 'EX meter',
-      description: '3 bars that power amplified moves.',
+      id: 'team',
+      label: 'Team',
+      image: '/gameplay/intro-guren.jpg',
+      imageAlt: 'Kaze Guren’s pre-fight intro in the Temple Garden, letterboxed, with fire behind him.',
+      items: [
+        { title: 'Teams of three', detail: 'One main fighter plus two assists you can switch to.' },
+        { title: 'Substitution', detail: 'Switch to your assists mid-fight.' },
+        { title: 'Bond system', detail: 'Pair cinematics between fighters.' },
+      ],
     },
     {
-      title: 'Ultimate cinematics',
-      description: 'Ultimates trigger a cinematic when they land.',
+      id: 'spectacle',
+      label: 'Spectacle',
+      image: '/gameplay/super-guren-4.jpg',
+      imageAlt: 'A pillar of fire erupts during Kaze Guren’s super.',
+      items: [
+        { title: 'Ultimate cinematics', detail: 'Ultimates trigger a cinematic when they land.' },
+        { title: 'TRUE FINISH', detail: 'An extended finisher.' },
+        { title: 'Intro cinematics', detail: 'Each character has their own intro cinematic.' },
+        { title: 'Local 2-player', detail: 'Keyboard and gamepad support.' },
+      ],
     },
-    {
-      title: 'Dodges and guarding',
-      description:
-        'Perfect-dodge timing, a separate guard gauge, throws and guard counters.',
-    },
-    {
-      title: 'BRANCH and FRUIT',
-      description: 'Skill tiers named after the vine.',
-    },
-    {
-      title: 'Bond system',
-      description: 'Pair cinematics between fighters.',
-    },
-    {
-      title: 'Substitution and Guard Break',
-      description: 'Switch to your assists and break through an opponent’s guard.',
-    },
-    {
-      title: 'TRUE FINISH',
-      description: 'An extended finisher.',
-    },
-    {
-      title: 'Intro cinematics',
-      description: 'Each character has their own intro cinematic.',
-    },
-    {
-      title: 'Local 2-player',
-      description: 'Play with keyboard and gamepad support.',
-    },
+  ] as CommandGroup[],
+  screens: [
+    { src: '/gameplay/title.jpg', alt: 'Title screen: Kaze Guren sits beneath a vast cherry tree.', caption: 'Title screen' },
+    { src: '/gameplay/select.jpg', alt: 'Character select screen with the roster portraits.', caption: 'Character select' },
+    { src: '/gameplay/versus.jpg', alt: 'Versus loading screen, Kaze Guren against Shimatsu.', caption: 'Versus screen' },
+    { src: '/gameplay/casino.jpg', alt: 'The Casino arena with a giant roulette wheel and a crowd, Kaze Guren facing Tachi.', caption: 'Casino arena' },
+    { src: '/gameplay/temple-night.jpg', alt: 'The Temple Garden at night with glowing blossoms, Kaze Guren facing Tachi.', caption: 'Temple Garden, night' },
+    { src: '/gameplay/hit-nine.jpg', alt: 'Kaze Guren strikes Shimatsu for a nine-hit combo in the Temple Garden.', caption: 'Nine-hit combo' },
   ],
   roadmap: [
     'Story Mode open world',
@@ -351,36 +450,66 @@ export const artDirection = {
   ],
 }
 
-export const devLog = [
-  { dateTime: '2026-09-17', label: 'Sep 17, 2026', text: 'First commit' },
-  {
-    dateTime: '2026-10-01',
-    label: 'Oct 1, 2026',
-    text: 'Combat V2 and release build 6',
-  },
-  { dateTime: '2026-10-05', label: 'Oct 5, 2026', text: 'Ink flash effect in Unity' },
-  { dateTime: '2026-10-06', label: 'Oct 6, 2026', text: 'Koji rebuilt in Blender' },
-  {
-    dateTime: '2026-10-14',
-    label: 'Oct 14, 2026',
-    text: 'Combat v2.1 (throws, guard counters, BRANCH/FRUIT skill tiers)',
-  },
+export type LogTag = 'Combat' | 'Art' | 'Pipeline' | 'QA' | 'Web'
+
+export const devLog: { dateTime: string; label: string; tag: LogTag; text: string }[] = [
+  { dateTime: '2026-09-17', label: 'Sep 17', tag: 'Pipeline', text: 'First commit.' },
+  { dateTime: '2026-09-29', label: 'Sep 29', tag: 'QA', text: 'Standalone build QA and the automated player tour, which drives the real UI with a virtual pad.' },
+  { dateTime: '2026-10-01', label: 'Oct 1', tag: 'Combat', text: 'Combat V2 and release build 6.' },
+  { dateTime: '2026-10-05', label: 'Oct 5', tag: 'Art', text: 'Ink flash effect in Unity.' },
+  { dateTime: '2026-10-06', label: 'Oct 6', tag: 'Art', text: 'Koji rebuilt in Blender.' },
+  { dateTime: '2026-10-14', label: 'Oct 14', tag: 'Combat', text: 'Combat v2.1: throws, guard counters, BRANCH / FRUIT skill tiers.' },
+  { dateTime: '2026-12-01', label: 'Dec 1', tag: 'Web', text: 'This project site, built in v0 and refined by hand.' },
 ]
 
-export const techStack = [
-  { name: 'Unity 6 (6000.6)', detail: 'With URP Forward+' },
-  { name: 'Custom HLSL shaders', detail: 'AnimeCelShading and FXFlat' },
+export const tourStats = {
+  heading: 'October 14 player tour',
+  detail: 'One automated run through menus, character select and five arcade matches on the release build.',
+  stats: [
+    { value: '267', label: 'Screens captured' },
+    { value: '0', label: 'Errors' },
+    { value: '0', label: 'Exceptions' },
+    { value: '0', label: 'Shader misses' },
+  ],
+}
+
+export const techStack: { group: string; items: { name: string; detail: string }[] }[] = [
   {
-    name: 'Deterministic 60 Hz gameplay simulation',
-    detail: '105–150 fps at 1080p',
+    group: 'Engine',
+    items: [
+      { name: 'Unity 6000.6', detail: 'Universal Render Pipeline 17.6, Forward+' },
+      { name: 'Direct3D 11', detail: 'MSAA 2x; DX12 measured at about 1.5x the GPU cost' },
+      { name: 'Deterministic 60 Hz simulation', detail: '105–150 fps at 1080p' },
+    ],
   },
-  { name: 'Blender 5.2 and Goo Engine', detail: 'Toon shading' },
-  { name: 'Tripo Studio', detail: '3D characters' },
-  { name: 'Unity Input System and Timeline', detail: '' },
+  {
+    group: 'Rendering',
+    items: [
+      { name: 'AnimeCelShading', detail: 'Custom HLSL: two-tone cel, tinted ink lines, hard rim light' },
+      { name: 'FXFlat', detail: 'Custom HLSL for flat, ink-brush effects' },
+    ],
+  },
+  {
+    group: 'Pipeline',
+    items: [
+      { name: 'Blender 5.2 and Goo Engine', detail: 'Toon shading; Goo Engine built from source' },
+      { name: 'Tripo Studio', detail: '3D characters' },
+      { name: 'BlendCap', detail: 'Motion-capture toolset' },
+      { name: 'Unity Input System and Timeline', detail: 'Keyboard, gamepad and cinematics' },
+    ],
+  },
+  {
+    group: 'Audio',
+    items: [
+      { name: 'Qwen3-TTS', detail: 'Voices, run locally' },
+      { name: 'Music and effects', detail: 'PeriTune (CC BY 4.0), Pixabay and CC0 recordings' },
+    ],
+  },
 ]
 
 export const footerContent = {
-  status: 'True Vine Fighters: in development',
+  status: 'True Vine Fighters is in development.',
   githubLabel: 'View the code on GitHub',
   githubHref: 'https://github.com/karlagli791/true-vine-fighters-ec',
+  builtWith: 'Site built with Next.js, Tailwind CSS and v0. Hosted on Vercel.',
 }

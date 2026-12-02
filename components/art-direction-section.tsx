@@ -2,32 +2,43 @@ import { ArtGallery } from '@/components/art-gallery'
 import { SiteSection } from '@/components/site-section'
 import { artDirection } from '@/lib/site-content'
 
+/** Each effect gets a small swatch drawn in the way the art direction describes it. */
+const effectSwatch: Record<string, string> = {
+  'Holy fire': 'linear-gradient(0deg, #e0582a 0%, #ffb36b 55%, transparent 100%)',
+  'False-vine power': 'repeating-linear-gradient(135deg, #1a0f24 0 6px, #7a4bb0 6px 9px)',
+  'Unity field': 'radial-gradient(80% 60% at 30% 40%, #8fd3a2aa, transparent 60%), radial-gradient(70% 60% at 75% 60%, #9cc3ffaa, transparent 60%), #101511',
+}
+
 export function ArtDirectionSection() {
   return (
-    <SiteSection id="art-direction" tier="Fruit" title="Art Direction">
-      <ul className="mx-auto grid max-w-4xl gap-3 sm:grid-cols-2">
-        {artDirection.principles.map((principle) => (
-          <li
-            key={principle}
-            className="flex gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-5 text-stone-300"
-          >
-            <span aria-hidden="true" className="mt-2 size-2 shrink-0 rounded-full bg-gold" />
-            <span>{principle}</span>
-          </li>
-        ))}
-      </ul>
+    <SiteSection id="art-direction" tier="Fruit" title="Art Direction" intro="Hand-made anime, rendered in real time.">
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+        <ol className="divide-y divide-line border-y border-line">
+          {artDirection.principles.map((principle, i) => (
+            <li key={principle} className="flex items-baseline gap-5 py-4">
+              <span className="font-mono text-xs text-gold">{String(i + 1).padStart(2, '0')}</span>
+              <span className="text-lg text-bone">{principle}</span>
+            </li>
+          ))}
+        </ol>
+        <ul className="grid gap-4 self-start sm:grid-cols-3">
+          {artDirection.effects.map((effect) => (
+            <li key={effect.name} className="panel overflow-hidden">
+              <div aria-hidden="true" className="h-28" style={{ background: effectSwatch[effect.name] }} />
+              <div className="p-5">
+                <h3 className="font-display text-lg text-white">{effect.name}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-mist">{effect.description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-      <ul className="mt-14 grid gap-6 md:grid-cols-3">
-        {artDirection.effects.map((effect) => (
-          <li key={effect.name} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-            <h3 className="font-display text-xl text-white">{effect.name}</h3>
-            <p className="mt-3 leading-relaxed text-stone-300">{effect.description}</p>
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-14">
-        <ArtGallery items={artDirection.gallery} />
+      <div className="mt-20">
+        <p className="type-label text-gold">Stage art</p>
+        <div className="mt-6">
+          <ArtGallery items={artDirection.gallery} />
+        </div>
       </div>
     </SiteSection>
   )

@@ -1,48 +1,88 @@
 'use client'
 
 import Image from 'next/image'
-import { useRef, useState, type MouseEvent } from 'react'
+import { ChevronLeft, ChevronRight, X } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
+import { cn } from '@/lib/utils'
 
 export type GalleryItem = { src: string; alt: string; caption: string }
 
-export function ArtGallery({ items }: { items: GalleryItem[] }) {
-  const dialogRef = useRef<HTMLDialogElement>(null)
-  const [activeItem, setActiveItem] = useState<GalleryItem | null>(null)
+type ArtGalleryProps = {
+  items: GalleryItem[]
+  columns?: 2 | 3
+}
 
-  function openLightbox(item: GalleryItem) {
-    setActiveItem(item)
+/** A grid of frames that open in a lightbox. Arrow keys step through; Escape closes and returns focus. */
+export function ArtGallery({ items, columns = 2 }: ArtGalleryProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null)
+  const triggerRefs = useRef<(HTMLButtonElement | null)[]>([])
+  const [activeIndex, setActiveIndex] = useState<number | null>(null)
+
+  const open = (index: number) => {
+    setActiveIndex(index)
     dialogRef.current?.showModal()
   }
+  const close = () => dialogRef.current?.close()
+  const step = useCallback(
+    (delta: number) => setActiveIndex((i) => (i === null ? i : (i + delta + items.length) % items.length)),
+    [items.length],
+  )
 
-  function closeLightbox() {
-    dialogRef.current?.close()
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'ArrowRight') step(1)
+      if (event.key === 'ArrowLeft') step(-1)
+    }
+    const onClose = () => {
+      setActiveIndex((i) => {
+        if (i !== null) triggerRefs.current[i]?.focus()
+        return null
+      })
+    }
+    dialog.addEventListener('keydown', onKey)
+    dialog.addEventListener('close', onClose)
+    return () => {
+      dialog.removeEventListener('keydown', onKey)
+      dialog.removeEventListener('close', onClose)
+    }
+  }, [step])
+
+  const closeOnBackdrop = (event: MouseEvent<HTMLDialogElement>) => {
+    if (event.target === event.currentTarget) close()
   }
 
-  function closeOnBackdropClick(event: MouseEvent<HTMLDialogElement>) {
-    if (event.target === event.currentTarget) closeLightbox()
-  }
+  const active = activeIndex === null ? null : items[activeIndex]
 
   return (
     <>
-      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {items.map((item) => (
+      <ul className={cn('grid grid-cols-1 gap-4 sm:grid-cols-2', columns === 3 && 'lg:grid-cols-3')}>
+        {items.map((item, index) => (
           <li key={item.src}>
             <button
+              ref={(el) => {
+                triggerRefs.current[index] = el
+              }}
               type="button"
-              onClick={() => openLightbox(item)}
-              className="group relative block w-full overflow-hidden rounded-2xl border border-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              onClick={() => open(index)}
+              aria-label={`Open ${item.caption} full size`}
+              className="group relative block w-full overflow-hidden rounded-2xl ring-1 ring-line"
             >
               <span className="relative block aspect-video w-full">
                 <Image
                   src={item.src}
                   alt={item.alt}
                   fill
-                  sizes="(min-width: 640px) 50vw, 100vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  sizes={columns === 3 ? '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw' : '(min-width: 640px) 50vw, 100vw'}
+                  className="object-cover transition-transform duration-700 ease-grow group-hover:scale-[1.04]"
                 />
               </span>
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night/90 to-transparent px-4 pt-10 pb-3 text-left font-display text-sm text-white">
-                {item.caption}
+              <span className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-ink/90 to-transparent px-4 pt-12 pb-3 text-left">
+                <span className="font-display text-sm text-white">{item.caption}</span>
+                <span aria-hidden="true" className="type-label text-mist opacity-0 transition-opacity group-hover:opacity-100">
+                  View
+                </span>
               </span>
             </button>
           </li>
@@ -51,32 +91,33 @@ export function ArtGallery({ items }: { items: GalleryItem[] }) {
 
       <dialog
         ref={dialogRef}
-        aria-labelledby="gallery-lightbox-caption"
-        onClick={closeOnBackdropClick}
-        className="m-auto w-[min(92vw,1100px)] bg-transparent p-0 text-stone-200 backdrop:bg-night/90 backdrop:backdrop-blur-sm"
+        aria-label={active ? active.caption : 'Image viewer'}
+        onClick={closeOnBackdrop}
+        className="m-auto w-[min(94vw,1280px)] max-w-none bg-transparent p-0 text-bone backdrop:bg-ink/92 backdrop:backdrop-blur-sm"
       >
-        {activeItem && (
-          <figure className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-night p-4">
-            <div className="relative aspect-video w-full overflow-hidden rounded-xl">
-              <Image
-                src={activeItem.src}
-                alt={activeItem.alt}
-                fill
-                sizes="92vw"
-                className="object-contain"
-              />
+        {active && activeIndex !== null && (
+          <figure className="flex flex-col gap-4">
+            <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-ink-2 ring-1 ring-line">
+              <Image key={active.src} src={active.src} alt={active.alt} fill sizes="94vw" className="animate-in fade-in object-contain duration-300" />
             </div>
             <figcaption className="flex items-center justify-between gap-4">
-              <span id="gallery-lightbox-caption" className="font-display text-lg text-white">
-                {activeItem.caption}
+              <span>
+                <span className="font-display text-lg text-white">{active.caption}</span>
+                <span className="ml-3 font-mono text-sm text-mist">
+                  {activeIndex + 1} / {items.length}
+                </span>
               </span>
-              <button
-                type="button"
-                onClick={closeLightbox}
-                className="rounded-md border border-white/25 px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-vine-light hover:text-vine-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-              >
-                Close
-              </button>
+              <span className="flex gap-2">
+                <button type="button" onClick={() => step(-1)} aria-label="Previous image" className="flex size-11 items-center justify-center rounded-full border border-line-strong hover:border-sap hover:text-sap">
+                  <ChevronLeft className="size-5" />
+                </button>
+                <button type="button" onClick={() => step(1)} aria-label="Next image" className="flex size-11 items-center justify-center rounded-full border border-line-strong hover:border-sap hover:text-sap">
+                  <ChevronRight className="size-5" />
+                </button>
+                <button type="button" onClick={close} aria-label="Close" className="flex size-11 items-center justify-center rounded-full bg-bone text-ink">
+                  <X className="size-5" />
+                </button>
+              </span>
             </figcaption>
           </figure>
         )}

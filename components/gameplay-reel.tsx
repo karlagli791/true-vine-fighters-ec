@@ -1,0 +1,103 @@
+'use client'
+
+import { Pause, Play } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { cn } from '@/lib/utils'
+import { useTabs } from '@/components/use-tabs'
+import type { Clip } from '@/lib/site-content'
+
+/**
+ * Captured gameplay, one clip at a time. Clips are muted loops; they start on their own
+ * only when the reader has not asked for reduced motion, and only while the reel is on screen.
+ */
+export function GameplayReel({ clips }: { clips: Clip[] }) {
+  const { index, tabProps } = useTabs(clips.length, 'horizontal')
+  const clip = clips[index]
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const wrapRef = useRef<HTMLDivElement>(null)
+  const [playing, setPlaying] = useState(false)
+  const [visible, setVisible] = useState(false)
+  const [allowAuto, setAllowAuto] = useState(false)
+
+  useEffect(() => {
+    setAllowAuto(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    const el = wrapRef.current
+    if (!el) return
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.35 })
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    if (visible && allowAuto) {
+      video.play().then(() => setPlaying(true)).catch(() => setPlaying(false))
+    } else {
+      video.pause()
+      setPlaying(false)
+    }
+  }, [visible, allowAuto, clip.id])
+
+  function toggle() {
+    const video = videoRef.current
+    if (!video) return
+    if (video.paused) {
+      video.play().then(() => setPlaying(true)).catch(() => {})
+    } else {
+      video.pause()
+      setPlaying(false)
+    }
+  }
+
+  return (
+    <div ref={wrapRef} className="overflow-hidden rounded-2xl ring-1 ring-line">
+      <div className="relative aspect-video bg-ink-2">
+        <video
+          key={clip.id}
+          ref={videoRef}
+          src={clip.src}
+          poster={clip.poster}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label={`${clip.label}: ${clip.detail}`}
+          className="size-full object-cover"
+        />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-ink/90 to-transparent p-4 sm:p-6">
+          <div>
+            <p className="type-label text-ember">Captured from the build</p>
+            <p className="mt-2 font-display text-xl text-white sm:text-2xl">{clip.label}</p>
+            <p className="mt-1 hidden max-w-lg text-sm text-bone sm:block">{clip.detail}</p>
+          </div>
+          <button
+            type="button"
+            onClick={toggle}
+            aria-label={playing ? 'Pause clip' : 'Play clip'}
+            className="pointer-events-auto flex size-12 shrink-0 items-center justify-center rounded-full bg-bone text-ink transition-transform duration-200 hover:scale-105"
+          >
+            {playing ? <Pause className="size-5" /> : <Play className="size-5 translate-x-px" />}
+          </button>
+        </div>
+      </div>
+      <div role="tablist" aria-label="Gameplay clips" className="grid grid-cols-2 border-t border-line sm:grid-cols-3 lg:grid-cols-6">
+        {clips.map((c, i) => (
+          <button
+            key={c.id}
+            {...tabProps(i)}
+            className={cn(
+              'relative px-4 py-4 text-left transition-colors duration-200',
+              i > 0 && 'border-l border-line',
+              i === index ? 'bg-ink-3 text-white' : 'text-mist hover:bg-ink-2 hover:text-white',
+            )}
+          >
+            <span className="font-mono text-xs text-gold">{String(i + 1).padStart(2, '0')}</span>
+            <span className="mt-1 block text-sm font-medium">{c.label}</span>
+            {i === index && <span aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 bg-ember" />}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
