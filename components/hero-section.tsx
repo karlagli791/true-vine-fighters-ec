@@ -2,6 +2,7 @@ import Image from 'next/image'
 import { heroContent } from '@/lib/site-content'
 
 export function HeroSection() {
+  const centreFighter = heroContent.lineup[Math.floor(heroContent.lineup.length / 2)]
   return (
     <section
       id="top"
@@ -63,7 +64,12 @@ export function HeroSection() {
           </div>
         </div>
         <p className="hero-rise type-label mt-12 text-mist [animation-delay:480ms]">
-          Pictured: {heroContent.lineup.map((fighter) => fighter.name).join(', ')}
+          Pictured:{' '}
+          {/* Narrower than 4:3, the cover crop keeps only the centre fighter in view, so the caption names only them. */}
+          <span className="[@media(min-aspect-ratio:4/3)]:hidden">{centreFighter.name}</span>
+          <span className="hidden [@media(min-aspect-ratio:4/3)]:inline">
+            {heroContent.lineup.map((fighter) => fighter.name).join(', ')}
+          </span>
         </p>
       </div>
     </section>
