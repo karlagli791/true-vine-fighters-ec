@@ -136,8 +136,9 @@ export function GameplayReel({ clips }: { clips: Clip[] }) {
         </div>
         <div className="flex items-center justify-between gap-4 border-t border-line bg-ink-2 px-4 py-4 sm:px-6 sm:py-5">
           <div className="min-w-0">
-            <p className="type-label text-ember">Captured from the build</p>
-            <p className="mt-1.5 font-display text-xl text-white sm:text-2xl">{clip.label}</p>
+            {/* On phones the section intro just above already says this, and the label would wrap beside the buttons. */}
+            <p className="type-label hidden text-ember sm:block">Captured from the build</p>
+            <p className="font-display sm:mt-1.5 text-xl text-white sm:text-2xl">{clip.label}</p>
             <p className="mt-1 text-sm leading-relaxed text-mist">{clip.detail}</p>
           </div>
           <div className="flex shrink-0 items-center gap-2">
