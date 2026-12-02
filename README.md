@@ -13,15 +13,15 @@ The public site for **True Vine Fighters**, a 3D anime arena fighter in developm
 | Hero | Key art and the one-line premise |
 | The World | The True Vine and the False Vine, plus an atlas of five nations you can browse with the keyboard |
 | Power System | Root → Branch → Fruit, with a root switch that regrows the same fire from either vine, and a slider that turns healing water to ice |
-| Characters | A select-screen roster using the in-game portraits, with each fighter’s title and fighting style from the build |
+| Characters | A select-screen roster using the in-game portraits, each fighter’s title and fighting style from the build, and a link to their clip |
 | Themes | The three tensions the story runs on |
-| Gameplay | Eight clips recorded from the build, an annotated HUD, a command list, a frame-by-frame super and a screen gallery |
+| Gameplay | Eight clips recorded from the build, an annotated HUD, a command list, a frame-by-frame super and a nine-screen gallery |
 | Art Direction | The shading rules and stage art |
 | Dev Log | Dated milestones and the results of the automated player tour |
 | How It's Built | The engine, shaders, pipeline and audio tools |
 | Press Kit | A fact sheet and downloads: key art, brand mark, fighter portraits and ten full-size screenshots in one zip |
 
-Every gameplay image and clip was captured from the October 2026 build. The clips come from the game's own scripted player tour, which drives the real menus and matches with a virtual gamepad.
+Every gameplay image, clip and fighter portrait was captured from the October 2026 build. The clips come from the game's own scripted player tour, which drives the real menus and matches with a virtual gamepad. Kintaro isn't in the build yet, so his portrait is labelled concept art from the project vault.
 
 ## Stack
 
