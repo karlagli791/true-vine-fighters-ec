@@ -1,0 +1,37 @@
+import { ArtDirectionSection } from '@/components/art-direction-section'
+import { CharactersSection } from '@/components/characters-section'
+import { DevLogSection } from '@/components/dev-log-section'
+import { GameplaySection } from '@/components/gameplay-section'
+import { HeroSection } from '@/components/hero-section'
+import { PowerSystemSection } from '@/components/power-system-section'
+import { SiteFooter } from '@/components/site-footer'
+import { SiteNav } from '@/components/site-nav'
+import { TechStackSection } from '@/components/tech-stack-section'
+import { ThemesSection } from '@/components/themes-section'
+import { WorldSection } from '@/components/world-section'
+
+export default function Page() {
+  return (
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-vine focus:px-4 focus:py-2 focus:text-white"
+      >
+        Skip to content
+      </a>
+      <SiteNav />
+      <main id="main">
+        <HeroSection />
+        <WorldSection />
+        <CharactersSection />
+        <PowerSystemSection />
+        <ThemesSection />
+        <GameplaySection />
+        <ArtDirectionSection />
+        <DevLogSection />
+        <TechStackSection />
+      </main>
+      <SiteFooter />
+    </>
+  )
+}

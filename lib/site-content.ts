@@ -1,0 +1,304 @@
+export const navItems = [
+  { label: 'The World', href: '#world' },
+  { label: 'Characters', href: '#characters' },
+  { label: 'Power', href: '#power-system' },
+  { label: 'Themes', href: '#themes' },
+  { label: 'Gameplay', href: '#gameplay' },
+  { label: 'Art', href: '#art-direction' },
+  { label: 'Dev Log', href: '#dev-log' },
+  { label: 'Tech', href: '#how-its-built' },
+]
+
+export const heroContent = {
+  title: 'True Vine Fighters',
+  tagline: 'True power flows from the true vine.',
+  whatItIs:
+    'True Vine Fighters is a 3D anime arena fighter set in True Vine, a spiritually grounded fantasy saga. At its heart are two royal brothers: Kintaro, the gentle elder son who stays rooted in the True Vine, and Koji, his fierce younger brother, hungry for strength and drawn toward wrath. A fracture between them shapes the fate of seven nations, as Kintaro sets out to restore the world through mercy rather than force.',
+  whyItMatters:
+    'It is a fighting game where the question is not only who is stronger, but what your power is rooted in: mercy or wrath.',
+  whereToSee: 'Where to see it or read more: Coming soon.',
+}
+
+export const worldContent = {
+  intro:
+    'Beneath reality runs the True Vine, an unseen living Source. Every person, family and nation is a tree whose roots draw from either the True Vine or its counterfeit, the False Vine. The seven nations are seven great “covenant trees”. When they are rooted rightly, life flows; as they drift, creation itself begins to wither.',
+  trueVine: {
+    label: 'The True Vine',
+    roots: ['Love', 'Faith', 'Humility', 'Joy', 'Unity', 'Justice'],
+  },
+  falseVine: {
+    label: 'The False Vine',
+    roots: ['Fear', 'Pride', 'Greed', 'Wrath', 'Dead religion'],
+  },
+  nations: [
+    {
+      name: 'The Raikoku nation',
+      subtitle: 'Wrath / Power',
+      description:
+        'Called to righteous power and to protect the weak, now ruled by fear and brutality.',
+      accent: 'linear-gradient(135deg, #f0791f 0%, #120808 55%, #c4161c 100%)',
+    },
+    {
+      name: 'Banky’s nation',
+      subtitle: 'Greed / Prosperity',
+      description:
+        'Called to steward abundance, trade and creativity, now driven by greed and extraction.',
+      accent: 'linear-gradient(135deg, #6b2fa6 0%, #0d1f17 100%)',
+    },
+    {
+      name: 'The Faith nation',
+      subtitle: 'Tree of Faith',
+      description:
+        'Keepers of doctrine, home of the Faith crest, the Royal Guard and the Eternity Gate. White stone built around living trees.',
+      accent: 'linear-gradient(135deg, #f3eee2 0%, #a89f88 100%)',
+    },
+    {
+      name: 'Leao’s Unity nation',
+      subtitle: '',
+      description: 'Communal strength, joy and the gathering of nations.',
+      accent: 'linear-gradient(135deg, #c9a227 0%, #2e7d4f 100%)',
+    },
+    {
+      name: 'Reigal’s nation',
+      subtitle: 'Pride / Fear',
+      description: 'Called to a holy fear that keeps rulers humble.',
+      accent: 'linear-gradient(135deg, #e6bf2c 0%, #8a3b16 100%)',
+    },
+  ],
+}
+
+export type Character = {
+  name: string
+  role: string
+  description: string
+  element?: string
+  swatches?: { name: string; hex: string }[]
+}
+
+export const characters: Character[] = [
+  {
+    name: 'Kintaro',
+    role: 'Elder son',
+    description:
+      'The last active True Vine head. His power is unity and sacrificial love, drawing out the gifts of others.',
+    element: 'Unity',
+    swatches: [
+      { name: 'White', hex: '#f4f4ef' },
+      { name: 'Navy', hex: '#1d2b4f' },
+    ],
+  },
+  {
+    name: 'Koji',
+    role: 'Younger brother',
+    description:
+      'A gifted fighter of the fire / wrath branch who believes strength equals worth.',
+    element: 'Fire',
+    swatches: [
+      { name: 'Black', hex: '#0c0c0c' },
+      { name: 'Wine red', hex: '#6b1a2a' },
+      { name: 'Gold', hex: '#c9a227' },
+    ],
+  },
+  {
+    name: 'Kaze Guren',
+    role: 'Master of wind and fire',
+    description: 'Takes Kintaro in and trains him.',
+    element: 'Wind and fire',
+    swatches: [
+      { name: 'White', hex: '#f4f4ef' },
+      { name: 'Baby green', hex: '#a7e3b5' },
+    ],
+  },
+  {
+    name: 'Tachi',
+    role: 'Senior disciple',
+    description:
+      'An older-sister figure in Kaze Guren’s mountain community and a storm / weather fighter.',
+    element: 'Storm / weather',
+  },
+  {
+    name: 'Shinji',
+    role: 'Young disciple',
+    description:
+      'Hot-headed, at Kaze Guren’s mountain. His fire is strong but uncontrolled.',
+    element: 'Fire',
+  },
+  {
+    name: 'Leao',
+    role: 'Chief',
+    description: 'Towering chief of the Unity nation.',
+  },
+  {
+    name: 'Tatsuya',
+    role: 'Admiral',
+    description:
+      'Admiral of the Faith forces in an earlier war, an ice wielder known by his frozen cape.',
+    element: 'Ice',
+  },
+  {
+    name: 'Shimatsu',
+    role: 'Veteran',
+    description: 'A composed veteran blade fighter from that earlier war.',
+  },
+]
+
+export const powerSystem = {
+  intro: 'Root, branch, fruit.',
+  steps: [
+    {
+      step: 'Step 1',
+      name: 'Root',
+      meaning: 'The heart',
+      detail: 'Roots in the True Vine or the False Vine.',
+    },
+    {
+      step: 'Step 2',
+      name: 'Branch',
+      meaning: 'The element',
+      detail: 'Fire, wind, water, unity, weather.',
+    },
+    {
+      step: 'Step 3',
+      name: 'Fruit',
+      meaning: 'The techniques',
+      detail: 'The techniques that grow from the branch.',
+    },
+  ],
+  points: [
+    'The same branch looks different depending on the root. True-vine fire is precise, protective and cleansing; false-vine fire is explosive and devouring.',
+    'Powers evolve with the heart: healing water can harden into ice as its user’s heart grows cold.',
+    'Heirlooms are bloodline-locked covenant artifacts that awaken only for their family, and only when the bearer’s heart and calling align.',
+    'Forbidden extraction technology tears power out of heirlooms, while the Withering spreads: the nations still show leaves but bear no fruit.',
+  ],
+}
+
+export const themes = [
+  { first: 'Judgment', second: 'Mercy' },
+  { first: 'Control', second: 'Trust' },
+  { first: 'Fear', second: 'Love' },
+]
+
+export const gameplay = {
+  intro:
+    'A 3D anime arena fighter with a behind-the-back camera and teams of three: one main fighter plus two assists you can switch to.',
+  features: [
+    {
+      title: '7-hit main string',
+      description:
+        'Branching attacks at any point: launcher, slam, area attack and finisher.',
+    },
+    {
+      title: '5-ability kit',
+      description: 'Each fighter has 3 skills, 1 special and 1 ultimate.',
+    },
+    {
+      title: 'EX meter',
+      description: '3 bars that power amplified moves.',
+    },
+    {
+      title: 'Ultimate cinematics',
+      description: 'Ultimates trigger a cinematic when they land.',
+    },
+    {
+      title: 'Dodges and guarding',
+      description:
+        'Perfect-dodge timing, a separate guard gauge, throws and guard counters.',
+    },
+    {
+      title: 'BRANCH and FRUIT',
+      description: 'Skill tiers named after the vine.',
+    },
+    {
+      title: 'Bond system',
+      description: 'Pair cinematics between fighters.',
+    },
+    {
+      title: 'Substitution and Guard Break',
+      description: 'Switch to your assists and break through an opponent’s guard.',
+    },
+    {
+      title: 'TRUE FINISH',
+      description: 'An extended finisher.',
+    },
+    {
+      title: 'Intro cinematics',
+      description: 'Each character has their own intro cinematic.',
+    },
+    {
+      title: 'Local 2-player',
+      description: 'Play with keyboard and gamepad support.',
+    },
+  ],
+  roadmap: [
+    'Story Mode open world',
+    'More fighters joining the roster',
+    'New moves with their own animation, effects and sound',
+  ],
+}
+
+export const artDirection = {
+  principles: [
+    'Hard two-tone cel shading with warm shadows',
+    'Tinted 1–2 px ink lines',
+    'Flat faces with designed shadow shapes',
+    'Hard colored rim lights',
+    'Japanese ink-brush effects',
+    'Bloom on effects only',
+  ],
+  effects: [
+    {
+      name: 'Holy fire',
+      description: 'Clean, vertical and red-orange.',
+    },
+    {
+      name: 'False-vine power',
+      description: 'Black-violet and jagged.',
+    },
+    {
+      name: 'Unity field',
+      description: 'Soft and aurora-like.',
+    },
+  ],
+  gallery: [
+    { label: 'Stage art' },
+    { label: 'Stage art' },
+    { label: 'Stage art' },
+    { label: 'In-game capture' },
+    { label: 'In-game capture' },
+    { label: 'In-game capture' },
+  ],
+}
+
+export const devLog = [
+  { dateTime: '2026-09-17', label: 'Sep 17, 2026', text: 'First commit' },
+  {
+    dateTime: '2026-10-01',
+    label: 'Oct 1, 2026',
+    text: 'Combat V2 and release build 6',
+  },
+  { dateTime: '2026-10-05', label: 'Oct 5, 2026', text: 'Ink flash effect in Unity' },
+  { dateTime: '2026-10-06', label: 'Oct 6, 2026', text: 'Koji rebuilt in Blender' },
+  {
+    dateTime: '2026-10-14',
+    label: 'Oct 14, 2026',
+    text: 'Combat v2.1 (throws, guard counters, BRANCH/FRUIT skill tiers)',
+  },
+]
+
+export const techStack = [
+  { name: 'Unity 6 (6000.6)', detail: 'With URP Forward+' },
+  { name: 'Custom HLSL shaders', detail: 'AnimeCelShading and FXFlat' },
+  {
+    name: 'Deterministic 60 Hz gameplay simulation',
+    detail: '105–150 fps at 1080p',
+  },
+  { name: 'Blender 5.2 and Goo Engine', detail: 'Toon shading' },
+  { name: 'Tripo Studio', detail: '3D characters' },
+  { name: 'Unity Input System and Timeline', detail: '' },
+]
+
+export const footerContent = {
+  status: 'True Vine Fighters: in development',
+  githubLabel: 'View the code on GitHub',
+  githubHref: '#',
+}
