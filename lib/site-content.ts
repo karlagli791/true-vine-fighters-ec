@@ -379,7 +379,7 @@ export const gameplay = {
   hud: {
     image: '/gameplay/hud-warcamp.jpg',
     alt: 'In-game screenshot, War Camp at night, round 1: Tachi faces Tatsuya with the full battle HUD on screen.',
-    caption: 'Tachi vs Tatsuya at War Camp, the Raikoku royal training yard, at night. Select a marker to read the HUD.',
+    caption: 'Tachi vs Tatsuya at War Camp, the Raikoku royal training yard, at night. Select a marker or a name to read the HUD.',
     spots: [
       { id: 'health', x: 22, y: 8, label: 'Health', detail: 'Each fighter’s health bar, with the portrait, name and element sign beside it.' },
       { id: 'round', x: 50, y: 10, label: 'Round', detail: 'The round marker and timer at the centre of the screen.' },
