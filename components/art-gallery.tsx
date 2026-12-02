@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
-import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type MouseEvent, type TouchEvent } from 'react'
 import { cn } from '@/lib/utils'
 
 export type GalleryItem = { src: string; alt: string; caption: string }
@@ -17,6 +17,7 @@ export function ArtGallery({ items, columns = 2 }: ArtGalleryProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const triggerRefs = useRef<(HTMLButtonElement | null)[]>([])
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
+  const touchStart = useRef<{ x: number; y: number } | null>(null)
 
   const open = (index: number) => {
     setActiveIndex(index)
@@ -53,16 +54,32 @@ export function ArtGallery({ items, columns = 2 }: ArtGalleryProps) {
     if (event.target === event.currentTarget) close()
   }
 
+  // On touch screens a horizontal swipe steps through, like the arrow keys.
+  const onTouchStart = (event: TouchEvent) => {
+    const t = event.touches[0]
+    touchStart.current = { x: t.clientX, y: t.clientY }
+  }
+  const onTouchEnd = (event: TouchEvent) => {
+    const start = touchStart.current
+    touchStart.current = null
+    if (!start) return
+    const t = event.changedTouches[0]
+    const dx = t.clientX - start.x
+    const dy = t.clientY - start.y
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1)
+  }
+
   const active = activeIndex === null ? null : items[activeIndex]
+  // An odd count leaves a hole in two columns, so the first image takes the full row there.
+  const leadSpans = items.length % 2 === 1
 
   return (
     <>
-      <ul className={cn('grid grid-cols-1 gap-4 sm:grid-cols-2', columns === 3 && 'lg:grid-cols-3')}>
+      <ul className={cn('grid grid-cols-2 gap-3 sm:gap-4', columns === 3 && 'lg:grid-cols-3')}>
         {items.map((item, index) => (
           <li
             key={item.src}
-            // An odd count leaves a hole in two columns, so the first image takes the full row there.
-            className={cn(index === 0 && items.length % 2 === 1 && 'sm:col-span-2', index === 0 && columns === 3 && 'lg:col-span-1')}
+            className={cn(index === 0 && leadSpans && 'col-span-2', index === 0 && leadSpans && columns === 3 && 'lg:col-span-1')}
           >
             <button
               ref={(el) => {
@@ -71,19 +88,27 @@ export function ArtGallery({ items, columns = 2 }: ArtGalleryProps) {
               type="button"
               onClick={() => open(index)}
               aria-label={`Open ${item.caption} full size`}
-              className="group relative block w-full overflow-hidden rounded-2xl ring-1 ring-line"
+              className="group relative block w-full overflow-hidden rounded-xl ring-1 ring-line sm:rounded-2xl"
             >
               <span className="relative block aspect-video w-full">
                 <Image
                   src={item.src}
                   alt={item.alt}
                   fill
-                  sizes={columns === 3 ? '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw' : '(min-width: 640px) 50vw, 100vw'}
+                  sizes={
+                    index === 0 && leadSpans
+                      ? columns === 3
+                        ? '(min-width: 1024px) 33vw, 100vw'
+                        : '100vw'
+                      : columns === 3
+                        ? '(min-width: 1024px) 33vw, 50vw'
+                        : '50vw'
+                  }
                   className="object-cover transition-transform duration-700 ease-grow group-hover:scale-[1.04]"
                 />
               </span>
-              <span className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-ink/90 to-transparent px-4 pt-12 pb-3 text-left">
-                <span className="font-display text-sm text-white">{item.caption}</span>
+              <span className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-ink/90 to-transparent px-3 pt-8 pb-2 text-left sm:px-4 sm:pt-12 sm:pb-3">
+                <span className="font-display text-xs leading-snug text-white sm:text-sm">{item.caption}</span>
                 <span aria-hidden="true" className="type-label text-mist opacity-0 transition-opacity group-hover:opacity-100">
                   View
                 </span>
@@ -97,6 +122,8 @@ export function ArtGallery({ items, columns = 2 }: ArtGalleryProps) {
         ref={dialogRef}
         aria-label={active ? active.caption : 'Image viewer'}
         onClick={closeOnBackdrop}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
         className="m-auto w-[min(94vw,1280px)] max-w-none bg-transparent p-0 text-bone backdrop:bg-ink/92 backdrop:backdrop-blur-sm"
       >
         {active && activeIndex !== null && (

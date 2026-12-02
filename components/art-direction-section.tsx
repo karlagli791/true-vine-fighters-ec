@@ -23,9 +23,10 @@ export function ArtDirectionSection() {
         </ol>
         <ul className="grid gap-4 self-start sm:grid-cols-3">
           {artDirection.effects.map((effect) => (
-            <li key={effect.name} className="panel overflow-hidden">
-              <div aria-hidden="true" className="h-28" style={{ background: effectSwatch[effect.name] }} />
-              <div className="p-5">
+            <li key={effect.name} className="panel flex overflow-hidden sm:block">
+              {/* A side swatch on phones keeps the three cards to one screen; a top band from sm up. */}
+              <div aria-hidden="true" className="w-24 shrink-0 sm:h-28 sm:w-auto" style={{ background: effectSwatch[effect.name] }} />
+              <div className="p-4 sm:p-5">
                 <h3 className="font-display text-lg text-white">{effect.name}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-mist">{effect.description}</p>
               </div>
