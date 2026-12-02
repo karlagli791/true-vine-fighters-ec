@@ -608,7 +608,7 @@ export const pressKit = {
     { term: 'Status', detail: 'In development, playable build from October 2026' },
     { term: 'Platform', detail: 'Windows PC (development build)' },
     { term: 'Engine', detail: 'Unity 6, Universal Render Pipeline' },
-    { term: 'Players', detail: 'One player against the CPU, or two players on one PC with two gamepads' },
+    { term: 'Players', detail: 'One player against the CPU, or two players on one PC, with keyboard and gamepad' },
     { term: 'Modes', detail: 'Story, Versus, Training' },
     { term: 'Teams', detail: 'One main fighter plus two assists' },
     { term: 'Stages', detail: 'Temple Garden (day, dusk and night), War Camp, The Gilded Wheel, The Sun Colosseum' },
