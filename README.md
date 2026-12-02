@@ -56,7 +56,8 @@ lib/site-content.ts     all copy and data, in one place
 public/gameplay/        stills and clips from the build
 public/press/           the downloadable press kit
 docs/screenshots/       the images in this README, captured from the live site
-.github/workflows/      CI: build and type check
+scripts/                content check: every asset and cross-link resolves
+.github/workflows/      CI: content check, build and type check
 ```
 
 All copy lives in `lib/site-content.ts`, so text changes never touch the components.
@@ -68,9 +69,10 @@ pnpm install
 pnpm dev      # http://localhost:3000
 pnpm build    # production build (type-checks as part of the build)
 pnpm typecheck
+pnpm check:content   # every asset and cross-link in lib/site-content.ts resolves
 ```
 
-GitHub Actions runs the build and the type check on every push and pull request (`.github/workflows/ci.yml`).
+GitHub Actions runs the content check, the build and the type check on every push and pull request (`.github/workflows/ci.yml`).
 
 ## Accessibility
 

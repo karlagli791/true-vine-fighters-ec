@@ -20,6 +20,8 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Every image, clip and download the copy points at exists, and every cross-link resolves.
+      - run: pnpm check:content
       # next build type-checks too, and writes next-env.d.ts, which the standalone check below needs.
       - run: pnpm build
       - run: pnpm typecheck
