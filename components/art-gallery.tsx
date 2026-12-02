@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState, type MouseEvent, type TouchEvent } from 'react'
+import { flushSync } from 'react-dom'
 import { cn } from '@/lib/utils'
 
 export type GalleryItem = { src: string; alt: string; caption: string }
@@ -18,10 +19,14 @@ export function ArtGallery({ items, columns = 2 }: ArtGalleryProps) {
   const triggerRefs = useRef<(HTMLButtonElement | null)[]>([])
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
   const touchStart = useRef<{ x: number; y: number } | null>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
 
   const open = (index: number) => {
-    setActiveIndex(index)
+    // Render the frame first, so its controls exist when the dialog opens; then start on Close, the
+    // usual first stop in a lightbox (the arrow keys step through from anywhere inside).
+    flushSync(() => setActiveIndex(index))
     dialogRef.current?.showModal()
+    closeRef.current?.focus()
   }
   const close = () => dialogRef.current?.close()
   const step = useCallback(
@@ -153,7 +158,7 @@ export function ArtGallery({ items, columns = 2 }: ArtGalleryProps) {
                 <button type="button" onClick={() => step(1)} aria-label="Next image" className="flex size-11 items-center justify-center rounded-full border border-line-strong hover:border-sap hover:text-sap">
                   <ChevronRight className="size-5" />
                 </button>
-                <button type="button" onClick={close} aria-label="Close" className="flex size-11 items-center justify-center rounded-full bg-bone text-ink">
+                <button ref={closeRef} type="button" onClick={close} aria-label="Close" className="flex size-11 items-center justify-center rounded-full bg-bone text-ink">
                   <X className="size-5" />
                 </button>
               </span>
