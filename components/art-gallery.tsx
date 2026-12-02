@@ -130,6 +130,12 @@ export function ArtGallery({ items, columns = 2 }: ArtGalleryProps) {
           <figure className="flex flex-col gap-4">
             <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-ink-2 ring-1 ring-line">
               <Image key={active.src} src={active.src} alt={active.alt} fill sizes="94vw" className="animate-in fade-in object-contain duration-300" />
+              {/* Fetch the neighbours at the same size while this one is on screen, so stepping is instant. */}
+              {[...new Set([-1, 1].map((d) => items[(activeIndex + d + items.length) % items.length].src))]
+                .filter((src) => src !== active.src)
+                .map((src) => (
+                  <Image key={`next-${src}`} src={src} alt="" aria-hidden="true" fill sizes="94vw" loading="eager" className="invisible" />
+                ))}
             </div>
             <figcaption className="flex items-center justify-between gap-4">
               <span>
