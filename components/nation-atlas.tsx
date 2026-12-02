@@ -86,7 +86,7 @@ export function NationAtlas() {
               <p className="type-label mt-2 text-gold">{nation.subtitle}</p>
               <dl className="mt-6 grid gap-5">
                 <div>
-                  <dt className="type-label text-sap">Called to</dt>
+                  <dt className="type-label text-sap">Calling</dt>
                   <dd className="mt-2 text-lg leading-relaxed text-bone">{nation.calling}</dd>
                 </div>
                 {nation.now && (

@@ -145,7 +145,7 @@ export function HeartSlider() {
           {state}
         </p>
         <label htmlFor={id} className="mt-6 block text-sm text-mist">
-          The heart grows cold
+          How cold the heart grows
         </label>
         <input
           id={id}

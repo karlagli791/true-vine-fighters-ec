@@ -36,7 +36,7 @@ export const premise = {
 
 export const worldContent = {
   intro:
-    'Beneath reality runs the True Vine, an unseen living Source. Every person, family and nation is a tree whose roots draw from either the True Vine or its counterfeit, the False Vine. The seven nations are seven great “covenant trees”. When they are rooted rightly, life flows; as they drift, creation itself begins to wither.',
+    'Beneath reality runs the True Vine, an unseen living Source. Every person, family and nation is a tree whose roots draw from either the True Vine or its counterfeit, the False Vine. The seven nations are seven great “covenant trees.” When they are rooted rightly, life flows; as they drift, creation itself begins to wither.',
   trueVine: {
     label: 'The True Vine',
     roots: ['Love', 'Faith', 'Humility', 'Joy', 'Unity', 'Justice'],
@@ -57,7 +57,7 @@ export const worldContent = {
       colors: ['#f0791f', '#120808', '#c4161c'],
       accent: 'linear-gradient(135deg, #f0791f 0%, #120808 55%, #c4161c 100%)',
       image: '/images/R1_raikoku_arena_aerial.jpg',
-      imageAlt: 'Aerial view of the Raikoku arena under red-orange skies, crowds in tiered stands around a sand ring',
+      imageAlt: 'Aerial view of the Raikoku arena under red-orange skies, with crowds in tiered stands around a sand ring.',
     },
     {
       id: 'banky',
@@ -81,7 +81,7 @@ export const worldContent = {
       colors: ['#f3eee2', '#d8cfb8', '#a89f88'],
       accent: 'linear-gradient(135deg, #f3eee2 0%, #a89f88 100%)',
       image: '/images/F1_faith_imperial_avenue_day.jpg',
-      imageAlt: 'Grand white stone avenue of the Faith nation under a blue sky, with a tall arch and blue banners',
+      imageAlt: 'Grand white stone avenue of the Faith nation under a blue sky, with a tall arch and blue banners.',
     },
     {
       id: 'leao',
@@ -152,7 +152,7 @@ export type Character = {
 export const characters: Character[] = [
   {
     name: 'Kintaro',
-    role: 'Elder son',
+    role: 'Elder brother',
     description:
       'The last active True Vine head. His power is unity and sacrificial love, drawing out the gifts of others.',
     element: 'Unity',
@@ -167,7 +167,7 @@ export const characters: Character[] = [
   {
     name: 'Koji',
     role: 'Younger brother',
-    description: 'A gifted fighter of the fire / wrath branch who believes strength equals worth.',
+    description: 'A gifted fighter of fire and wrath who believes strength equals worth.',
     element: 'Fire',
     elementKey: 'fire',
     inBuild: true,
@@ -213,7 +213,7 @@ export const characters: Character[] = [
   {
     name: 'Shinji',
     role: 'Young disciple',
-    description: 'Hot-headed, at Kaze Guren’s mountain. His fire is strong but uncontrolled.',
+    description: 'Hot-headed, and part of Kaze Guren’s mountain community. His fire is strong but uncontrolled.',
     element: 'Fire',
     elementKey: 'fire',
     inBuild: true,
@@ -247,7 +247,7 @@ export const characters: Character[] = [
   {
     name: 'Shimatsu',
     role: 'Veteran',
-    description: 'A composed veteran blade fighter from that earlier war.',
+    description: 'A composed veteran blade fighter from the same earlier war as Tatsuya.',
     element: 'Blade',
     elementKey: 'blade',
     inBuild: true,
@@ -282,8 +282,8 @@ export const powerSystem = {
   ],
   sameBranch: {
     heading: 'Same branch, different root',
-    trueFire: { label: 'True-vine fire', words: ['Precise', 'Protective', 'Cleansing'] },
-    falseFire: { label: 'False-vine fire', words: ['Explosive', 'Devouring'] },
+    trueFire: { label: 'True Vine fire', words: ['Precise', 'Protective', 'Cleansing'] },
+    falseFire: { label: 'False Vine fire', words: ['Explosive', 'Devouring'] },
   },
   evolves: 'Powers evolve with the heart: healing water can harden into ice as its user’s heart grows cold.',
   notes: [
@@ -324,7 +324,7 @@ export const gameplayClips: Clip[] = [
   {
     id: 'round-start',
     label: 'Round start',
-    detail: 'Kaze Guren vs Shimatsu: the versus screen, then the call to fight at Temple Garden.',
+    detail: 'Kaze Guren vs Shimatsu: the versus screen, then the call to fight in the Temple Garden.',
     src: '/gameplay/clips/round-start.mp4',
     poster: '/gameplay/clips/round-start.jpg',
   },
@@ -373,7 +373,7 @@ export const gameplayClips: Clip[] = [
   {
     id: 'wind-and-fire',
     label: 'Wind and Fire',
-    detail: 'Shinji’s awakening at The Sun Colosseum: the title card, the cinematic, then a juggle combo.',
+    detail: 'Shinji’s awakening at the Sun Colosseum: the title card, the cinematic, then a juggle combo.',
     src: '/gameplay/clips/wind-and-fire.mp4',
     poster: '/gameplay/clips/wind-and-fire.jpg',
   },
@@ -388,12 +388,12 @@ export const gameplay = {
   hud: {
     image: '/gameplay/hud-warcamp.jpg',
     alt: 'In-game screenshot, War Camp at night, round 1: Tachi faces Tatsuya with the full battle HUD on screen.',
-    caption: 'Tachi vs Tatsuya at War Camp, the Raikoku royal training yard, at night. Select a marker or a name to read the HUD.',
+    caption: 'Tachi vs Tatsuya at War Camp, the Raikoku royal training yard, at night. Select a marker or a name to see what each part does.',
     spots: [
       { id: 'health', x: 22, y: 8, label: 'Health', detail: 'Each fighter’s health bar, with the portrait, name and element sign beside it.' },
       { id: 'round', x: 50, y: 10, label: 'Round', detail: 'The round marker and timer at the center of the screen.' },
       { id: 'gauges', x: 33, y: 19, label: 'Gauges', detail: 'Stun, dodge, heavy and guard. Stamina is spent only on dodges; guarding has its own gauge.' },
-      { id: 'team', x: 4, y: 21, label: 'Team', detail: 'Your two assists, with the bond and substitution meters. Teams are one main fighter plus two assists.' },
+      { id: 'team', x: 4, y: 21, label: 'Team', detail: 'Your two assists, with the bond and substitution meters.' },
       { id: 'follow-up', x: 15, y: 24, label: 'Y follow-up', detail: 'Every fighter has one extra Y follow-up. Tachi’s is Storm Palm.' },
       { id: 'kit', x: 11, y: 82, label: 'Ability kit', detail: 'Five abilities: three skills, one special and one ultimate. The 12 is a live cooldown on the heavy skill.' },
       { id: 'ex', x: 31, y: 95, label: 'EX and assist', detail: 'The EX meter holds three bars that power amplified moves, next to the assist gauge.' },
@@ -419,8 +419,8 @@ export const gameplay = {
       imageAlt: 'Tachi lands a lightning slash on Tatsuya at War Camp as the hit counter climbs.',
       items: [
         { title: '7-hit main string', detail: 'Branching attacks at any point: launcher, slam, area attack and finisher.' },
-        { title: '5-ability kit', detail: 'Each fighter has 3 skills, 1 special and 1 ultimate.' },
-        { title: 'EX meter', detail: '3 bars that power amplified moves.' },
+        { title: '5-ability kit', detail: 'Each fighter has three skills, one special and one ultimate.' },
+        { title: 'EX meter', detail: 'Three bars that power amplified moves.' },
         { title: 'BRANCH and FRUIT', detail: 'Skill tiers named after the vine.' },
       ],
     },
@@ -454,8 +454,8 @@ export const gameplay = {
       items: [
         { title: 'Ultimate cinematics', detail: 'Ultimates trigger a cinematic when they land.' },
         { title: 'TRUE FINISH', detail: 'An extended finisher.' },
-        { title: 'Intro cinematics', detail: 'Each character has their own intro cinematic.' },
-        { title: 'Local 2-player', detail: 'Keyboard and gamepad support.' },
+        { title: 'Intro cinematics', detail: 'Each fighter has an intro cinematic.' },
+        { title: 'Local 2-player', detail: 'Two players on one PC, with keyboard and gamepad support.' },
       ],
     },
   ] as CommandGroup[],
@@ -473,17 +473,17 @@ export const gameplay = {
     },
     {
       src: '/gameplay/colosseum-juggle.jpg',
-      alt: 'Shinji juggles Tatsuya in the air at The Sun Colosseum, a sand arena ringed by stone arches.',
+      alt: 'Shinji juggles Tatsuya in the air at the Sun Colosseum, a sand arena ringed by stone arches.',
       caption: 'The Sun Colosseum',
     },
     {
       src: '/gameplay/colosseum-assist.jpg',
-      alt: 'Shimatsu steps in as Shinji’s assist at The Sun Colosseum, with a green slash in flight.',
+      alt: 'Shimatsu steps in as Shinji’s assist at the Sun Colosseum, with a green slash in flight.',
       caption: 'Assist call',
     },
   ],
   roadmap: [
-    'Story Mode open world',
+    'An open world for Story mode',
     'More fighters joining the roster',
     'New moves with their own animation, effects and sound',
   ],
@@ -504,7 +504,7 @@ export const artDirection = {
       description: 'Clean, vertical and red-orange.',
     },
     {
-      name: 'False-vine power',
+      name: 'False Vine power',
       description: 'Black-violet and jagged.',
     },
     {
@@ -515,22 +515,22 @@ export const artDirection = {
   gallery: [
     {
       src: '/images/S01a_kazekure_mountain_path_prayer_stones_banners.jpg',
-      alt: 'Stone steps climbing a misty mountain to a temple with a torii gate, prayer stones and banners',
+      alt: 'Stone steps climbing a misty mountain to a temple with a torii gate, prayer stones and banners.',
       caption: 'Kazekure mountain path',
     },
     {
       src: '/images/F1_faith_imperial_avenue_day.jpg',
-      alt: 'Grand white stone avenue of the Faith nation under a blue sky, with a tall arch and blue banners',
+      alt: 'Grand white stone avenue of the Faith nation under a blue sky, with a tall arch and blue banners.',
       caption: 'Faith imperial avenue',
     },
     {
       src: '/images/R1_raikoku_arena_aerial.jpg',
-      alt: 'Aerial view of the Raikoku arena under red-orange skies, with crowds in tiered stands around a sand ring',
+      alt: 'Aerial view of the Raikoku arena under red-orange skies, with crowds in tiered stands around a sand ring.',
       caption: 'Raikoku arena',
     },
     {
       src: '/images/TempleGarden_4K.jpg',
-      alt: 'Two fighters facing off in a sunlit temple garden beside a pagoda and cherry trees',
+      alt: 'Two fighters facing off in a sunlit temple garden beside a pagoda and cherry trees.',
       caption: 'Temple Garden',
     },
   ],
@@ -544,7 +544,7 @@ export const devLog: { dateTime: string; label: string; tag: LogTag; text: strin
   { dateTime: '2026-10-01', label: 'Oct 1', tag: 'Combat', text: 'Combat v2 and release build 6.' },
   { dateTime: '2026-10-05', label: 'Oct 5', tag: 'Art', text: 'Ink flash effect in Unity.' },
   { dateTime: '2026-10-06', label: 'Oct 6', tag: 'Art', text: 'Koji rebuilt in Blender.' },
-  { dateTime: '2026-10-14', label: 'Oct 14', tag: 'Combat', text: 'Combat v2.1: throws, guard counters, BRANCH / FRUIT skill tiers.' },
+  { dateTime: '2026-10-14', label: 'Oct 14', tag: 'Combat', text: 'Combat v2.1: throws, guard counters, BRANCH and FRUIT skill tiers.' },
   { dateTime: '2026-12-01', label: 'Dec 1', tag: 'Web', text: 'This project site, built in v0 and refined by hand.' },
 ]
 

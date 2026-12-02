@@ -25,7 +25,7 @@ export function SuperScrubber() {
     <figure>
       <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="type-label text-ember">Frame data</p>
+          <p className="type-label text-ember">Frame by frame</p>
           <h3 className="type-h3 mt-3 text-white">{superSequence.title}</h3>
         </div>
         <p className="font-mono text-sm text-mist" aria-hidden="true">

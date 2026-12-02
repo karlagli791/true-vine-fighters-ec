@@ -9,12 +9,20 @@ type CopyButtonProps = {
   text: string | (() => string)
   label: string
   doneLabel: string
+  /** What to tell the reader if the clipboard is unavailable: where else they can copy it from. */
+  failedLabel?: string
   /** Icon-only round button; the label stays available to screen readers and as a tooltip. */
   compact?: boolean
 }
 
 /** Copies a block of plain text, then confirms in place for a moment (announced to screen readers). */
-export function CopyButton({ text, label, doneLabel, compact = false }: CopyButtonProps) {
+export function CopyButton({
+  text,
+  label,
+  doneLabel,
+  failedLabel = 'Copy failed. Select the text instead.',
+  compact = false,
+}: CopyButtonProps) {
   const [state, setState] = useState<'idle' | 'done' | 'failed'>('idle')
 
   useEffect(() => {
@@ -32,7 +40,7 @@ export function CopyButton({ text, label, doneLabel, compact = false }: CopyButt
     }
   }
 
-  const message = state === 'done' ? doneLabel : state === 'failed' ? 'Copy failed. Select the text instead.' : label
+  const message = state === 'done' ? doneLabel : state === 'failed' ? failedLabel : label
   const Icon = state === 'done' ? Check : compact ? Link2 : Copy
 
   return (

@@ -12,7 +12,7 @@ const tagColor: Record<LogTag, string> = {
 
 export function DevLogSection() {
   return (
-    <SiteSection id="dev-log" tier="Fruit" title="Dev Log" intro="Milestones from the project’s own notes, autumn 2026.">
+    <SiteSection id="dev-log" tier="Fruit" title="Dev Log" intro="Milestones from the project’s own notes, fall 2026.">
       <div className="grid gap-14 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-20">
         <ol className="relative">
           {devLog.map((entry, i) => (

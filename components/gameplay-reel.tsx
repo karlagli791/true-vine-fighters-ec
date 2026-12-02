@@ -142,6 +142,7 @@ export function GameplayReel({ clips }: { clips: Clip[] }) {
               text={() => `${window.location.origin}${window.location.pathname}#clip-${clip.id}`}
               label="Copy link to this clip"
               doneLabel="Link to this clip copied"
+              failedLabel={`Copy failed. The link is this page’s address followed by #clip-${clip.id}.`}
             />
             <button
               type="button"

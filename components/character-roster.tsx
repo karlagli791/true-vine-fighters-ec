@@ -51,7 +51,7 @@ function CharacterArt({ character, size }: { character: Character; size: 'sm' | 
     <span className="relative block size-full overflow-hidden bg-ink-3">
       <Image
         src={character.portrait}
-        alt={size === 'lg' ? (character.portraitAlt ?? `${character.name} on the select screen in the current build.`) : ''}
+        alt={size === 'lg' ? (character.portraitAlt ?? `${character.name}’s select-screen portrait from the current build.`) : ''}
         fill
         sizes={size === 'lg' ? '(min-width: 1024px) 22vw, (min-width: 640px) 42vw, 100vw' : '(min-width: 1024px) 10vw, 25vw'}
         className={cn('object-cover', size === 'lg' ? 'object-[50%_15%]' : 'object-[50%_20%]')}
@@ -183,8 +183,9 @@ export function CharacterRoster() {
         </div>
         <p className="mt-5 flex items-center gap-2 text-sm text-mist">
           <span aria-hidden="true" className="size-2 rounded-full bg-sap" />
-          In the current game build. Use the arrow keys to move through the roster.
+          In the current build.
         </p>
+        <p className="mt-2 hidden text-sm text-mist lg:block">Use the arrow keys to move through the roster.</p>
       </div>
     </div>
   )
