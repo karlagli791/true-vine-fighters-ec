@@ -79,6 +79,20 @@ GitHub Actions runs the build and the type check on every push and pull request 
 - Clips are muted. They play only while on screen and never on their own when the reader prefers reduced motion.
 - Phones load a 480p, 30 fps copy of each clip (about a third of the size of the 720p60 master).
 - Every image has alt text, and every control has a visible focus ring.
+- The page works without JavaScript: content is server-rendered, and the scroll reveals are pure CSS.
+
+## Quality checks
+
+Last run against the live site on December 2, 2026:
+
+| Check | Result |
+| --- | --- |
+| Lighthouse, mobile and desktop | 100 in Performance, Accessibility, Best Practices and SEO |
+| axe-core, desktop and phone widths | No violations |
+| Keyboard walk through every tab stop | Each stop reachable, named and visibly focused |
+| Links and media | Every link, image, clip and download returns 200 |
+
+Production responses carry a Content-Security-Policy that allows only this origin, plus `nosniff`, `Referrer-Policy`, `X-Frame-Options` and `Permissions-Policy` headers (`next.config.mjs`).
 
 ## Credits
 
