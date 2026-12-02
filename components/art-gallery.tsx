@@ -124,7 +124,9 @@ export function ArtGallery({ items, columns = 2 }: ArtGalleryProps) {
         onClick={closeOnBackdrop}
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
-        className="m-auto w-[min(94vw,1280px)] max-w-none bg-transparent p-0 text-bone backdrop:bg-ink/92 backdrop:backdrop-blur-sm"
+        // The 16:9 image plus the control row (about 6.5rem) must fit the height too, so on short
+        // screens (a laptop at 720px, a phone held sideways) the width also follows the height.
+        className="m-auto w-[min(94vw,1280px,calc((100svh_-_6.5rem)*16/9))] max-w-none bg-transparent p-0 text-bone backdrop:bg-ink/92 backdrop:backdrop-blur-sm"
       >
         {active && activeIndex !== null && (
           <figure className="flex flex-col gap-4">
