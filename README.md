@@ -91,8 +91,10 @@ Last run against the live site on December 2, 2026:
 | Check | Result |
 | --- | --- |
 | Lighthouse, mobile and desktop | 100 in Performance, Accessibility, Best Practices and SEO |
-| axe-core, desktop and phone widths | No violations |
+| axe-core (WCAG 2.2 AA and best practices), desktop and phone widths | No violations |
 | Keyboard walk through every tab stop | Each stop reachable, named and visibly focused |
+| Layout from 320px to 1920px wide, phones held both ways, 720px-tall laptops | No sideways scroll; dialogs and clip controls stay on screen |
+| WCAG text spacing (1.4.12) and Windows High Contrast | No clipped text; the selected tab stays marked |
 | Links and media | Every link, image, clip and download returns 200 |
 
 Production responses carry a Content-Security-Policy that allows only this origin, plus `nosniff`, `Referrer-Policy`, `X-Frame-Options` and `Permissions-Policy` headers (`next.config.mjs`).
