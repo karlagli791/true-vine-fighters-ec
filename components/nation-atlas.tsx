@@ -1,18 +1,24 @@
 'use client'
 
 import Image from 'next/image'
+import { useRef } from 'react'
 import { cn } from '@/lib/utils'
 import { worldContent } from '@/lib/site-content'
+import { useHashSelect } from '@/components/use-hash-select'
 import { useTabs } from '@/components/use-tabs'
 
 const nations = worldContent.nations
+const nationIds = nations.map((n) => n.id)
 
 export function NationAtlas() {
-  const { index, tabProps } = useTabs(nations.length, 'vertical')
+  const { index, setIndex, tabProps } = useTabs(nations.length, 'vertical')
   const nation = nations[index]
+  const wrapRef = useRef<HTMLDivElement>(null)
+  // A ruler's dossier, or a shared link, opens a nation with #nation-<id>.
+  useHashSelect('nation-', nationIds, setIndex, wrapRef)
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)]">
+    <div ref={wrapRef} className="grid scroll-mt-24 gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)]">
       <div>
         <h3 className="type-label text-mist">{worldContent.nationsNote}</h3>
         <div role="tablist" aria-orientation="vertical" aria-label="Nations" className="mt-4 flex flex-col gap-1.5">

@@ -145,6 +145,8 @@ export type Character = {
   tags?: string[]
   /** Id of a clip in gameplayClips that shows this fighter. */
   clip?: string
+  /** Id of the nation in worldContent.nations this character leads. */
+  nation?: string
 }
 
 export const characters: Character[] = [
@@ -226,6 +228,7 @@ export const characters: Character[] = [
     role: 'Chief',
     description: 'Towering chief of the Unity nation.',
     tint: '#7a6a1f',
+    nation: 'leao',
   },
   {
     name: 'Tatsuya',

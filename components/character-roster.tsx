@@ -1,10 +1,12 @@
 'use client'
 
 import Image from 'next/image'
-import { Play } from 'lucide-react'
+import { MapPin, Play } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
-import { characters, gameplayClips, type Character } from '@/lib/site-content'
+import { characters, gameplayClips, worldContent, type Character } from '@/lib/site-content'
 import { ElementIcon } from '@/components/element-icon'
+import { reopenIfSameHash } from '@/components/use-hash-select'
 import { useTabs } from '@/components/use-tabs'
 
 function baseColor(character: Character) {
@@ -61,10 +63,27 @@ function CharacterArt({ character, size }: { character: Character; size: 'sm' | 
   )
 }
 
+/** A jump from the dossier to the same fighter elsewhere on the page (their clip, their nation). */
+function DossierLink({ hash, icon, children }: { hash: string; icon: ReactNode; children: ReactNode }) {
+  return (
+    <a
+      href={hash}
+      onClick={() => reopenIfSameHash(hash)}
+      className="group mt-5 inline-flex items-center gap-2.5 self-start rounded-full text-sm font-medium text-sap hover:text-white"
+    >
+      <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-sap/15 ring-1 ring-sap/40 transition-colors group-hover:bg-sap group-hover:text-ink">
+        {icon}
+      </span>
+      {children}
+    </a>
+  )
+}
+
 export function CharacterRoster() {
   const { index, tabProps } = useTabs(characters.length, 'both')
   const character = characters[index]
   const clip = character.clip ? gameplayClips.find((c) => c.id === character.clip) : undefined
+  const nation = character.nation ? worldContent.nations.find((n) => n.id === character.nation) : undefined
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-12">
@@ -98,19 +117,14 @@ export function CharacterRoster() {
             )}
             <p className="mt-6 text-lg leading-relaxed text-bone text-pretty">{character.description}</p>
             {clip && (
-              <a
-                href={`#clip-${clip.id}`}
-                onClick={() => {
-                  // Same hash twice fires no hashchange, so nudge the reel ourselves.
-                  if (window.location.hash === `#clip-${clip.id}`) window.dispatchEvent(new HashChangeEvent('hashchange'))
-                }}
-                className="group mt-5 inline-flex items-center gap-2.5 self-start rounded-full text-sm font-medium text-sap hover:text-white"
-              >
-                <span className="flex size-8 items-center justify-center rounded-full bg-sap/15 ring-1 ring-sap/40 transition-colors group-hover:bg-sap group-hover:text-ink">
-                  <Play className="size-3.5 translate-x-px" aria-hidden="true" />
-                </span>
+              <DossierLink hash={`#clip-${clip.id}`} icon={<Play className="size-3.5 translate-x-px" aria-hidden="true" />}>
                 Watch {clip.label}
-              </a>
+              </DossierLink>
+            )}
+            {nation && (
+              <DossierLink hash={`#nation-${nation.id}`} icon={<MapPin className="size-3.5" aria-hidden="true" />}>
+                See {nation.name}
+              </DossierLink>
             )}
             {character.tags && (
               <div className="mt-6">

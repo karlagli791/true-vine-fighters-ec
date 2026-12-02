@@ -2,9 +2,10 @@
 
 import Image from 'next/image'
 import { Pause, Play } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { CopyButton } from '@/components/copy-button'
+import { useHashSelect } from '@/components/use-hash-select'
 import { useTabs } from '@/components/use-tabs'
 import { phoneClipSrc, type Clip } from '@/lib/site-content'
 
@@ -23,22 +24,9 @@ export function GameplayReel({ clips }: { clips: Clip[] }) {
   const [visible, setVisible] = useState(false)
   const [allowAuto, setAllowAuto] = useState(false)
 
-  // Links elsewhere on the page (a fighter's dossier) open a clip with #clip-<id>.
-  useEffect(() => {
-    function openFromHash() {
-      const match = window.location.hash.match(/^#clip-(.+)$/)
-      const next = match ? clips.findIndex((c) => c.id === match[1]) : -1
-      if (next < 0) return
-      setIndex(next)
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      wrapRef.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
-      // Keyboard users land on the clip's tab, not back at the link they followed.
-      document.getElementById(`clip-tab-${clips[next].id}`)?.focus({ preventScroll: true })
-    }
-    openFromHash()
-    window.addEventListener('hashchange', openFromHash)
-    return () => window.removeEventListener('hashchange', openFromHash)
-  }, [clips, setIndex])
+  // A fighter's dossier, or a shared link, opens a clip with #clip-<id>.
+  const clipIds = useMemo(() => clips.map((c) => c.id), [clips])
+  useHashSelect('clip-', clipIds, setIndex, wrapRef)
 
   useEffect(() => {
     setAllowAuto(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
