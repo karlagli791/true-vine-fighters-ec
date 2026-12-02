@@ -6,7 +6,12 @@ The public site for **True Vine Fighters**, a 3D anime arena fighter in developm
 
 [![CI](https://github.com/karlagli791/true-vine-fighters-ec/actions/workflows/ci.yml/badge.svg)](https://github.com/karlagli791/true-vine-fighters-ec/actions/workflows/ci.yml)
 
-![True Vine Fighters key art](public/images/TS13_trio_title_key_art.jpg)
+![The site's opening screen: the key art of Tachi, Kaze Guren and Tatsuya under the title True Vine Fighters](docs/screenshots/hero.jpg)
+
+| Gameplay | Characters | Power System |
+| --- | --- | --- |
+| ![The gameplay reel playing the versus screen of Kaze Guren against Shimatsu](docs/screenshots/gameplay.jpg) | ![The character select roster beside Kintaro's dossier](docs/screenshots/characters.jpg) | ![The root switch: a flame growing from a True Vine root, with the healing-water slider below](docs/screenshots/power.jpg) |
+| Clips from the build play as a reel | In-game portraits and each fighter's dossier | Switch the root; the same fire bears different fruit |
 
 ## What's on the page
 
@@ -48,6 +53,8 @@ components/             one file per section, plus shared pieces
 lib/site-content.ts     all copy and data, in one place
 public/gameplay/        stills and clips from the build
 public/press/           the downloadable press kit
+docs/screenshots/       the images in this README, captured from the live site
+.github/workflows/      CI: build and type check
 ```
 
 All copy lives in `lib/site-content.ts`, so text changes never touch the components.
