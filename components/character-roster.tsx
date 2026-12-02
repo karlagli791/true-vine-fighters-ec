@@ -49,11 +49,14 @@ function CharacterArt({ character, size }: { character: Character; size: 'sm' | 
     <span className="relative block size-full overflow-hidden bg-ink-3">
       <Image
         src={character.portrait}
-        alt={size === 'lg' ? `${character.name} on the select screen in the current build.` : ''}
+        alt={size === 'lg' ? (character.portraitAlt ?? `${character.name} on the select screen in the current build.`) : ''}
         fill
         sizes={size === 'lg' ? '(min-width: 1024px) 22vw, (min-width: 640px) 42vw, 100vw' : '(min-width: 1024px) 10vw, 25vw'}
         className={cn('object-cover', size === 'lg' ? 'object-[50%_15%]' : 'object-[50%_20%]')}
       />
+      {size === 'lg' && !character.inBuild && (
+        <span className="type-label absolute bottom-3 left-3 rounded-full bg-ink/80 px-2.5 py-1 text-bone backdrop-blur-sm">Concept art</span>
+      )}
     </span>
   )
 }

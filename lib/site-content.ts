@@ -130,8 +130,10 @@ export type Character = {
   swatches?: { name: string; hex: string }[]
   /** Fallback tint for characters without a canon palette. */
   tint?: string
-  /** Select-screen art, cropped from the October 2026 build. */
+  /** Select-screen art cropped from the October 2026 build, or concept art for fighters not yet in it. */
   portrait?: string
+  /** Alt text, when the portrait is not the fighter's select-screen art. */
+  portraitAlt?: string
   /** The title and style tags printed on the fighter's select card in the build. */
   epithet?: string
   tags?: string[]
@@ -147,6 +149,8 @@ export const characters: Character[] = [
       'The last active True Vine head. His power is unity and sacrificial love, drawing out the gifts of others.',
     element: 'Unity',
     elementKey: 'unity',
+    portrait: '/characters/kintaro.jpg',
+    portraitAlt: 'Concept art of Kintaro in white and navy robes, sword drawn, mid-strike on a mountain terrace.',
     swatches: [
       { name: 'White', hex: '#f4f4ef' },
       { name: 'Navy', hex: '#1d2b4f' },
