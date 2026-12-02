@@ -30,7 +30,7 @@ function Monogram({ character, size }: { character: Character; size: 'sm' | 'lg'
         className={cn(
           'font-display leading-none',
           isLight(color) ? 'text-ink' : 'text-white',
-          size === 'lg' ? 'text-[10rem] sm:text-[13rem]' : 'text-3xl',
+          size === 'lg' ? 'text-[6.5rem] sm:text-[13rem]' : 'text-3xl',
         )}
       >
         {character.name.charAt(0)}
@@ -95,7 +95,8 @@ export function CharacterRoster() {
         className="panel order-2 overflow-hidden"
       >
         <div key={character.name} className="grid animate-in fade-in duration-500 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-          <div className="aspect-[4/5] sm:aspect-auto sm:min-h-[26rem]">
+          {/* Without a portrait, a monogram needs only a band on phones, not a full portrait frame. */}
+          <div className={cn('sm:aspect-auto sm:min-h-[26rem]', character.portrait ? 'aspect-[4/5]' : 'aspect-[2/1]')}>
             <CharacterArt character={character} size="lg" />
           </div>
           <div className="flex flex-col p-6 sm:p-8">
