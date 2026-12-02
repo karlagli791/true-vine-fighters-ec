@@ -1,0 +1,67 @@
+# True Vine Fighters: project site
+
+The public site for **True Vine Fighters**, a 3D anime arena fighter in development, set in the world of the True Vine saga.
+
+**Live:** https://true-vine-fighters.vercel.app
+
+![True Vine Fighters key art](public/images/TS13_trio_title_key_art.jpg)
+
+## What's on the page
+
+| Section | What it does |
+| --- | --- |
+| Hero | Key art and the one-line premise |
+| The World | The True Vine and the False Vine, plus an atlas of five nations you can browse with the keyboard |
+| Power System | Root → Branch → Fruit, and why the same element bears different fruit from a different root |
+| Characters | A select-screen roster with a dossier for each fighter |
+| Themes | The three tensions the story runs on |
+| Gameplay | Six clips recorded from the build, an annotated HUD, a command list, a frame-by-frame super and a screen gallery |
+| Art Direction | The shading rules and stage art |
+| Dev Log | Dated milestones and the results of the automated player tour |
+| How It's Built | The engine, shaders, pipeline and audio tools |
+
+Every gameplay image and clip was captured from the October 2026 build. The clips come from the game's own scripted player tour, which drives the real menus and matches with a virtual gamepad.
+
+## Stack
+
+- [Next.js 16](https://nextjs.org) (App Router, one prerendered page) with React 19
+- Tailwind CSS 4 with a small token system in `app/globals.css`
+- Started in [v0](https://v0.app), then built out by hand
+- Hosted on [Vercel](https://vercel.com). Every push to `main` deploys to production.
+
+## Structure
+
+```
+app/
+  layout.tsx            fonts, metadata, analytics
+  page.tsx              section order
+  opengraph-image.tsx   social preview, rendered at build time
+  robots.ts, sitemap.ts, manifest.ts
+components/             one file per section, plus shared pieces
+  site-section.tsx      section shell, filed under Root / Branch / Fruit
+  vine-spine.tsx        the vine that grows down the page as you scroll
+  use-tabs.ts           roving-tabindex hook behind every tab set
+lib/site-content.ts     all copy and data, in one place
+public/gameplay/        stills and clips from the build
+```
+
+All copy lives in `lib/site-content.ts`, so text changes never touch the components.
+
+## Run it locally
+
+```bash
+pnpm install
+pnpm dev      # http://localhost:3000
+pnpm build    # production build
+```
+
+## Accessibility
+
+- Tabs follow the WAI-ARIA pattern: arrow keys, Home and End.
+- The menu and lightbox are native `<dialog>` elements, and focus returns to the trigger on close.
+- Clips are muted. They play only while on screen and never on their own when the reader prefers reduced motion.
+- Every image has alt text, and every control has a visible focus ring.
+
+## Credits
+
+True Vine Fighters and its characters, art and footage belong to the project's creator. The site code is in this repository. The fonts (Dela Gothic One, Zen Kaku Gothic New, IBM Plex Mono) are used under the SIL Open Font License.

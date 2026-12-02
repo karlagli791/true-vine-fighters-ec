@@ -52,7 +52,7 @@ export function GameplayReel({ clips }: { clips: Clip[] }) {
 
   return (
     <div ref={wrapRef} className="overflow-hidden rounded-2xl ring-1 ring-line">
-      <div className="relative aspect-video bg-ink-2">
+      <div id="clip-panel" role="tabpanel" aria-labelledby={`clip-tab-${clip.id}`} className="relative aspect-video bg-ink-2">
         <video
           key={clip.id}
           ref={videoRef}
@@ -86,6 +86,8 @@ export function GameplayReel({ clips }: { clips: Clip[] }) {
           <button
             key={c.id}
             {...tabProps(i)}
+            id={`clip-tab-${c.id}`}
+            aria-controls="clip-panel"
             className={cn(
               'relative px-4 py-4 text-left transition-colors duration-200',
               i > 0 && 'border-l border-line',

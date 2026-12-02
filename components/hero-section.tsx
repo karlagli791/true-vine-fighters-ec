@@ -25,8 +25,17 @@ export function HeroSection() {
       </div>
 
       <div className="relative mx-auto w-full max-w-6xl px-5 pb-16 sm:px-8 sm:pb-20 lg:pl-24">
-        <p className="hero-rise type-label inline-block rounded-full border border-sap/30 bg-ink/70 px-3.5 py-2 text-sap backdrop-blur-sm">
-          {heroContent.kicker}
+        <p className="hero-rise flex flex-wrap gap-2">
+          {heroContent.kicker.split(' · ').map((part, i) => (
+            <span
+              key={part}
+              className={`type-label whitespace-nowrap rounded-full border bg-ink/70 px-3.5 py-2 backdrop-blur-sm ${
+                i === 0 ? 'border-sap/30 text-sap' : 'border-gold/30 text-gold'
+              }`}
+            >
+              {part}
+            </span>
+          ))}
         </p>
         <h1 id="hero-title" className="hero-rise type-hero mt-5 text-white [animation-delay:120ms]">
           True Vine
